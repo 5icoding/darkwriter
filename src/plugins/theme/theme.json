@@ -1,0 +1,69 @@
+{
+  "themes": {
+    "one-dark": {
+      "displayName": "One Dark Pro",
+      "description": "专业冷色，基于 Atom One Dark，长时间编程首选",
+      "colors": {
+        "primary":   "#61AFEF",
+        "secondary": "#C678DD",
+        "success":   "#98C379",
+        "warning":   "#E5C07B",
+        "error":     "#E06C75",
+        "info":      "#ABB2BF",
+        "muted":     "#5C6370"
+      }
+    },
+    "dracula": {
+      "displayName": "Dracula Official",
+      "description": "色彩丰富，高饱和度，紫色系主色调",
+      "colors": {
+        "primary":   "#8BE9FD",
+        "secondary": "#BD93F9",
+        "success":   "#50FA7B",
+        "warning":   "#F1FA8C",
+        "error":     "#FF5555",
+        "info":      "#F8F8F2",
+        "muted":     "#6272A4"
+      }
+    },
+    "github": {
+      "displayName": "GitHub Dark",
+      "description": "清爽克制，基于 GitHub 暗色主题",
+      "colors": {
+        "primary":   "#58A6FF",
+        "secondary": "#BC8CFF",
+        "success":   "#3FB950",
+        "warning":   "#D29922",
+        "error":     "#F85149",
+        "info":      "#8B949E",
+        "muted":     "#484F58"
+      }
+    },
+    "winter": {
+      "displayName": "Winter Is Coming",
+      "description": "冰冷蓝调，青绿色系，极简清冷风格",
+      "colors": {
+        "primary":   "#4EC9B0",
+        "secondary": "#569CD6",
+        "success":   "#6A9955",
+        "warning":   "#CE9178",
+        "error":     "#F44747",
+        "info":      "#9CDCFE",
+        "muted":     "#608B4E"
+      }
+    },
+    "panda": {
+      "displayName": "Panda Theme",
+      "description": "暖色混搭，青色 + 粉色，活泼富有张力",
+      "colors": {
+        "primary":   "#19F9D8",
+        "secondary": "#FF75B5",
+        "success":   "#19F9D8",
+        "warning":   "#FFB86C",
+        "error":     "#FF2C6D",
+        "info":      "#E6E6E6",
+        "muted":     "#676B79"
+      }
+    }
+  }
+}

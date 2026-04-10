@@ -1,0 +1,20 @@
+{
+  "name": "system",
+  "displayName": "系统命令",
+  "description": "内置系统命令集，分 system（界面/信息）、auth（登录认证）、process（进程控制）三组",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "system.mjs",
+  "groups": {
+    "system":  ["/help", "/clear"],
+    "auth":    ["/login", "/logout", "/whoami"],
+    "process": ["/exit"]
+  },
+  "dataMode": "local",
+  "dataSource": "无",
+  "usage": "/help | /clear | /login | /logout | /whoami | /exit",
+  "pointcuts": {
+    "/login": { "category": "login", "action": "login" },
+    "/exit":  { "category": "login", "action": "exit"  }
+  }
+}

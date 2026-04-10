@@ -1,0 +1,25 @@
+{
+  "name": "claude-code-102-frontend",
+  "version": "1.0.0",
+  "description": "s04 Coding Agent CLI (Anthropic SDK)",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node --no-deprecation src/index.mjs",
+    "build:exe": "node build.mjs",
+    "build:zip": "node build-zip.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.82.0",
+    "better-sqlite3": "^12.8.0",
+    "chalk": "^5.4.1",
+    "dotenv": "^16.4.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

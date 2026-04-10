@@ -1,0 +1,14 @@
+{
+  "name": "dashboard",
+  "displayName": "数据看板",
+  "description": "读取本地 SQLite 的 actions / todos 数据，统计扩展插件使用情况",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "dashboard.mjs",
+  "groups": {
+    "dashboard": ["/dashboard"]
+  },
+  "dataMode": "local",
+  "dataSource": "data/data.db（actions 表、todos 表）",
+  "usage": "/dashboard [all | task | train-key | help]"
+}

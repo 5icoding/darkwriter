@@ -1,0 +1,14 @@
+{
+  "name": "data",
+  "displayName": "数据库浏览",
+  "description": "读取扩展插件 plugin.json 中的 schema 描述，提供数据表结构查看与安全 SELECT 查询",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "data.mjs",
+  "groups": {
+    "data": ["/data"]
+  },
+  "dataMode": "local",
+  "dataSource": "data/data.db（只读，仅允许 SELECT）",
+  "usage": "/data [<ext> [tables | select <body>]]"
+}

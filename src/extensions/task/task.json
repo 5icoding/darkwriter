@@ -1,0 +1,14 @@
+{
+  "TASK_SAMPLES": [
+    { "id": "1",  "text": "整理项目文档，补充 README 说明",         "status": "completed"  },
+    { "id": "2",  "text": "修复登录页面样式在移动端的显示问题",     "status": "completed"  },
+    { "id": "3",  "text": "完成用户权限模块的单元测试",             "status": "removed" },
+    { "id": "4",  "text": "与产品讨论下一迭代的需求优先级",         "status": "pending"    },
+    { "id": "5",  "text": "优化数据库查询，添加必要的索引",         "status": "pending"    },
+    { "id": "6",  "text": "代码 review：合并 feature/payment 分支", "status": "pending"    },
+    { "id": "7",  "text": "部署测试环境并通知 QA 开始回归测试",     "status": "pending"    },
+    { "id": "8",  "text": "学习 SQLite WAL 模式并评估是否引入",     "status": "pending"    },
+    { "id": "9",  "text": "更新依赖包，处理安全漏洞警告",           "status": "pending"    },
+    { "id": "10", "text": "撰写本周工作总结并发送给团队",           "status": "pending"    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "chat",
+  "displayName": "AI 对话",
+  "description": "基于 Anthropic Claude 的 AI 对话插件，支持单次对话与连续对话子循环，并可调用各插件注册的 agent 工具",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "chat.mjs",
+  "cmd": "/chat",
+  "dataMode": "none",
+  "dataSource": "无",
+  "usage": "/chat [消息]  — 单次对话；无参数进入连续对话模式",
+  "pointcuts": {
+    "/chat": { "category": "chat", "action": "chat" }
+  }
+}

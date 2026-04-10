@@ -1,0 +1,46 @@
+{
+  "SENTENCE_BANK": {
+    "初级": [
+      { "en": "The sun rises in the east.",             "zh": "太阳从东方升起。"           },
+      { "en": "She drinks a cup of tea every morning.", "zh": "她每天早上喝一杯茶。"        },
+      { "en": "The little cat sleeps on the chair.",    "zh": "小猫睡在椅子上。"            },
+      { "en": "Birds fly south in winter.",             "zh": "鸟在冬天向南飞。"            },
+      { "en": "The children play in the park.",         "zh": "孩子们在公园里玩耍。"        },
+      { "en": "She reads a book before bed.",           "zh": "她睡前读一本书。"            },
+      { "en": "The moon shines bright at night.",       "zh": "月亮在夜晚明亮地照耀。"      },
+      { "en": "The river flows into the sea.",          "zh": "河流流入大海。"              },
+      { "en": "He wakes up early every morning.",       "zh": "他每天早上很早起床。"        },
+      { "en": "The old man walks slowly down the road.","zh": "老人沿着路慢慢地走。"        },
+      { "en": "Flowers bloom in spring.",               "zh": "花在春天开放。"              },
+      { "en": "We eat rice for lunch every day.",       "zh": "我们每天午餐吃米饭。"        }
+    ],
+    "中级": [
+      { "en": "Knowledge is the key to success in life.",              "zh": "知识是人生成功的钥匙。"             },
+      { "en": "Reading good books can change the way you think.",      "zh": "读好书可以改变你的思维方式。"       },
+      { "en": "She found a letter hidden under the old wooden table.", "zh": "她在旧木桌下找到了一封藏着的信。"   },
+      { "en": "Kindness costs nothing but means everything.",          "zh": "善意不需要代价，却意味着一切。"     },
+      { "en": "Every small effort adds up to great achievement.",      "zh": "每一点小努力都会积累成伟大的成就。" },
+      { "en": "Time flies when you are doing what you love.",          "zh": "当你做自己喜欢的事时，时间飞逝。"  },
+      { "en": "He learned more from failure than from success.",       "zh": "他从失败中学到的比从成功中更多。"  },
+      { "en": "The warm wind carried the scent of pine trees.",        "zh": "温暖的风带来了松树的香气。"        },
+      { "en": "She smiled whenever she thought about that summer.",    "zh": "每当她想起那个夏天，她都会微笑。"  },
+      { "en": "Strong winds swept through the quiet village.",         "zh": "强风席卷了这个宁静的村庄。"        },
+      { "en": "The city looks beautiful when it rains at night.",      "zh": "城市在夜雨中显得很美。"            },
+      { "en": "He worked hard for years before achieving his dream.",  "zh": "他努力了多年才实现了自己的梦想。"  }
+    ],
+    "高级": [
+      { "en": "It is not the strongest who survive, but the most adaptable to change.",                         "zh": "生存下来的不是最强壮的，而是最能适应变化的。"         },
+      { "en": "The beauty of language lies in its ability to capture what cannot be seen.",                     "zh": "语言之美在于它能够捕捉那些无法被看见的事物。"         },
+      { "en": "Without courage, wisdom bears no fruit.",                                                        "zh": "没有勇气，智慧就不会结出果实。"                      },
+      { "en": "We do not inherit the earth from our ancestors; we borrow it from our children.",               "zh": "我们不是从祖先那里继承大地，而是从子孙那里借来的。"   },
+      { "en": "The most dangerous prison is the one we build inside our own minds.",                            "zh": "最危险的监狱是我们在自己内心建造的那座。"             },
+      { "en": "A great book is a door to a thousand different worlds.",                                         "zh": "一本好书是通向一千个不同世界的门。"                  },
+      { "en": "True strength is not about never falling, but about rising every time you fall.",               "zh": "真正的力量不在于从不跌倒，而在于每次跌倒后都能站起来。"},
+      { "en": "The moment you stop learning is the moment you start falling behind.",                           "zh": "你停止学习的那一刻，就是你开始落后的那一刻。"         },
+      { "en": "She carried the weight of unspoken words for years before finally finding her voice.",           "zh": "她带着未说出口的话的重量多年，终于找到了自己的声音。" },
+      { "en": "The silence of the mountains speaks louder than the noise of the city.",                         "zh": "山的寂静比城市的喧嚣更有力量。"                      },
+      { "en": "Although the path was difficult, she never gave up her pursuit of knowledge.",                   "zh": "尽管道路艰难，她从未放弃对知识的追求。"               },
+      { "en": "He realized too late that the greatest wealth is time well spent.",                              "zh": "他太晚才意识到，最大的财富是善用时间。"               }
+    ]
+  }
+}

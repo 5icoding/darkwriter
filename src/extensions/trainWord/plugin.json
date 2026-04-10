@@ -1,0 +1,15 @@
+{
+  "name": "trainWord",
+  "displayName": "英语单词练习",
+  "description": "看汉语写英语，正确后播放 TTS 发音，支持 6 个词汇类别共 95 词",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "trainWord.mjs",
+  "cmd": "/train-word",
+  "dataMode": "local",
+  "dataSource": "trainWord.json",
+  "usage": "/train-word  选择类别（0=全部 / 1-6），汉译英 + TTS 发音",
+  "pointcuts": {
+    "/train-word": { "category": "train", "action": "train-word" }
+  }
+}

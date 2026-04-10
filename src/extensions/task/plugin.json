@@ -1,0 +1,25 @@
+{
+  "name": "task",
+  "displayName": "任务管理",
+  "description": "本地内存缓存 + 后端数据库双向同步的任务管理插件",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "task.mjs",
+  "groups": {
+    "task": ["/task"]
+  },
+  "dataMode": "local",
+  "dataSource": "task.json",
+  "schema": {
+    "table": "todos",
+    "columns": [
+      { "name": "id",     "type": "INTEGER", "constraints": "PRIMARY KEY AUTOINCREMENT" },
+      { "name": "text",   "type": "TEXT",    "constraints": "NOT NULL" },
+      { "name": "status", "type": "TEXT",    "constraints": "NOT NULL DEFAULT 'pending'", "enum": ["pending", "removed", "completed"] }
+    ]
+  },
+  "usage": "/task <list | add <内容> | remove | finish>",
+  "pointcuts": {
+    "/task": { "category": "task", "action": "task" }
+  }
+}

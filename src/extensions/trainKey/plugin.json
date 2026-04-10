@@ -1,0 +1,15 @@
+{
+  "name": "trainKey",
+  "displayName": "键盘指法练习",
+  "description": "QWERTY 标准键位指法训练，按手指分组随机生成练习内容，统计准确率与 WPM",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "trainKey.mjs",
+  "cmd": "/train-key",
+  "dataMode": "local",
+  "dataSource": "trainKey.json",
+  "usage": "/train-key  选择手指（1-5），随机生成字符组合，统计准确率与 WPM",
+  "pointcuts": {
+    "/train-key": { "category": "train", "action": "train-key" }
+  }
+}

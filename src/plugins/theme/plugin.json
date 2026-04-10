@@ -1,0 +1,14 @@
+{
+  "name": "theme",
+  "displayName": "控制台主题",
+  "description": "控制台输出配色管理，内置 5 套暗色主题，切换后立即生效并持久化",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "theme.mjs",
+  "groups": {
+    "theme": ["/theme"]
+  },
+  "dataMode": "local",
+  "dataSource": "theme.json（主题定义）+ data/theme.json（激活状态）",
+  "usage": "/theme  — 列出所有主题；/theme <name>  — 切换主题"
+}

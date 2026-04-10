@@ -1,0 +1,15 @@
+{
+  "name": "notepad",
+  "displayName": "记事本",
+  "description": "终端内文本编辑器，支持新建、列表、重编辑、删除，ESC 键退出并保存",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "notepad.mjs",
+  "cmd": "/notepad",
+  "dataMode": "local",
+  "dataSource": "files/（.md Markdown 文件）",
+  "usage": "/notepad [edit | list | re-edit | remove | help]",
+  "pointcuts": {
+    "/notepad": { "category": "notepad", "action": "notepad" }
+  }
+}

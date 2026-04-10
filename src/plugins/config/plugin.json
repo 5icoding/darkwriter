@@ -1,0 +1,14 @@
+{
+  "name": "config",
+  "displayName": "配置信息",
+  "description": "运行时配置管理，支持 model（AI 模型）和 database（后端地址）的查看、设置、重置",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "config.mjs",
+  "groups": {
+    "config": ["/config"]
+  },
+  "dataMode": "local",
+  "dataSource": ".env 配置文件 + 运行时 config 对象",
+  "usage": "/config <model | database> <list | add | remove>"
+}

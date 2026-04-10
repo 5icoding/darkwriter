@@ -1,0 +1,14 @@
+{
+  "name": "site",
+  "displayName": "站点信息",
+  "description": "以用户身份访问 frontend 网站信息，支持打开浏览器页面或在控制台展示 JSON 数据",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "site.mjs",
+  "groups": {
+    "site": ["/site"]
+  },
+  "dataMode": "server",
+  "dataSource": "/cli/dashboard | /cli/docs | /cli/membership",
+  "usage": "/site <page|cli> <dashboard|docs|membership>"
+}

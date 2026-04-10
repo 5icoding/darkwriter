@@ -1,0 +1,15 @@
+{
+  "name": "trainSentence",
+  "displayName": "英语句子练习",
+  "description": "三种模式：抄写（准确率/WPM）、填空（关键词）、组合造句（单词乱序）",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "trainSentence.mjs",
+  "cmd": "/train-sentence",
+  "dataMode": "local",
+  "dataSource": "trainSentence.json",
+  "usage": "/train-sentence  选择模式（抄写/填空/造句）与难度（初级/中级/高级）",
+  "pointcuts": {
+    "/train-sentence": { "category": "train", "action": "train-sentence" }
+  }
+}
