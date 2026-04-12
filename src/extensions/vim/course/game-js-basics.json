@@ -1,0 +1,205 @@
+{
+  "booktitle": "javascript 游戏基础--键盘小游戏",
+  "author": "陈军",
+  "description": "面向零基础学习者的 游戏 入门教程",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "认识 html css 和 javascript",
+      "sections": [
+        {
+          "section": 1,
+          "title": "HTML 是什么",
+          "content": "<div>Hello, World!</div>，div是一个标签，div标签是块级元素，块级元素会独占一行",
+          "keypoints": ["HTML是超文本标记语言", "用于创建网页结构", "标签用于定义元素"],
+          "exercises": ["解释HTML的作用", "列举3个HTML标签"]
+        },
+        {
+          "section": 2,
+          "title": "CSS 是什么",
+          "content": "CSS 是层叠样式表（Cascading Style Sheets）的缩写，用于定义网页的样式。<style>标签用于定义样式，<link>标签用于引入外部样式表。<div style=\"color: red;board:1px solid green;position:\">样式示例</div>",
+          "keypoints": ["CSS用于样式定义", "选择器用于定位元素", "样式规则定义元素外观"],
+          "exercises": ["创建简单的CSS样式", "应用CSS样式到HTML元素"]
+        },
+        {
+          "section": 3,
+          "title": "JavaScript 是什么",
+          "content": "JavaScript 是一种编程语言，用于创建动态网页。<script>标签用于定义JavaScript代码，<script src=\"script.js\"></script>标签用于引入外部JavaScript文件。<script>alert('Hello, World!');</script>",
+          "keypoints": ["JavaScript用于创建动态网页", "JavaScript是脚本语言", "JavaScript可以嵌入HTML中"],
+          "exercises": ["创建简单的JavaScript代码", "使用JavaScript修改HTML元素"]
+        },{
+
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "游戏基础",
+      "sections": [
+        {
+          "section": 1,
+          "title": "CSS position 固定定位",
+          "content": "CSS 中的 position 属性用于控制元素的定位方式，绝对位置 相对位置 。solid 是边框样式，top 和 left 用于设置位置。例如：div { position: fixed; top: 10px; left: 20px; border: 1px solid red; }",
+          "keypoints": ["position: fixed 固定定位", "top 和 left 设置位置", "border 设置边框"],
+          "exercises": ["创建固定定位的元素", "调整元素的位置和样式"]
+        },
+        {
+          "section": 2,
+          "title": "JavaScript 定时器函数",
+          "content": "JavaScript 中的定时器用于创建延迟执行或周期性执行的代码。setInterval() 方法用于周期性执行代码，setTimeout() 方法用于延迟执行代码。例如：setInterval(function() { alert('Hello!'); }, 1000);,console.log(setInterval(function() { alert('Hello!'); }, 1000));",
+          "keypoints": ["setInterval() 创建周期性定时器", "setTimeout() 创建延迟定时器", "定时器返回一个ID用于清除"],
+          "exercises": ["创建周期性定时器", "使用定时器实现动画效果"]
+        },
+        {
+          "section": 4,
+          "title": "操作DOM元素位置",
+          "content": "通过JavaScript操作DOM元素的位置，可以使用style属性修改元素的left和top值，实现移动效果。例如：document.getElementById('block').style.left = '100px';function moveBlock(){document.getElementById('block').style.left = '100px';}",
+          "keypoints": ["操作DOM元素位置", "使用style属性修改样式", "实现元素移动"],
+          "exercises": ["创建移动动画", "实现闪烁效果"]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "移动的小方块 ",
+      "sections": [
+        {
+          "section": 1,
+          "title": "div css position:absolute 绝对定位 setInterval 组合",
+          "content": "使用 setInterval() 方法实现移动的小方块，例如：<div id='block'></div><script>block = document.getElementById('block');setInterval(function() { moveBlock(); }, 1000);function moveBlock(){block.style.left = (parseInt(block.style.left) || 0) + 100 + 'px'}</script>",
+          "keypoints": ["使用定时器实现动画", "操作DOM元素位置", "结合CSS实现视觉效果"],
+          "exercises": ["创建移动动画", "实现闪烁效果"]
+        },
+        {
+          "section": 2,
+          "title": "控制小方块方向",
+          "content": "通过JavaScript控制小方块的移动方向，可以修改moveBlock函数实现向不同方向移动。例如：function moveBlock(){block.style.left = (parseInt(block.style.left) || 0) + 10 + 'px'; block.style.top = (parseInt(block.style.top) || 0) + 10 + 'px';}",
+          "keypoints": ["控制移动方向", "修改样式属性实现动画", "结合定时器实现复杂动画"],
+          "exercises": ["实现四方向移动", "创建反弹效果"]
+        },
+        {
+          "section": 3,
+          "title": "事件监听",
+          "content": "通过JavaScript添加事件监听器，可以响应用户操作，例如点击或键盘事件。例如：document.addEventListener('keydown', function(event) { console.log(event.key); })",
+          "keypoints": ["事件监听器", "响应用户操作", "addEventListener方法"],
+          "exercises": ["实现点击事件响应", "创建键盘控制动画"]
+        },
+        {
+          "section": 4,
+          "title": "ASCII 码",
+          "content": "ASCII 码是美国信息交换标准代码，用于表示字符。每个字符对应一个唯一的数字编码。例如：A 的 ASCII 码是 65，a 的 ASCII 码是 97。",
+          "keypoints": ["ASCII 码", "字符编码", "基本字符集"],
+          "exercises": ["查找ASCII码", "实现ASCII艺术"]
+        },{
+          "section": 5,
+          "title": "上下左右实现",
+          "content": "通过键盘事件实现上下左右移动，例如：document.addEventListener('keydown', function(event) { if (event.key === 'ArrowUp') { block.style.top = (parseInt(block.style.top) || 0) - 10 + 'px'; } else if (event.key === 'ArrowDown') { block.style.top = (parseInt(block.style.top) || 0) + 10 + 'px'; } else if (event.key === 'ArrowLeft') { block.style.left = (parseInt(block.style.left) || 0) - 10 + 'px'; } else if (event.key === 'ArrowRight') { block.style.left = (parseInt(block.style.left) || 0) + 10 + 'px'; } });",
+          "keypoints": ["键盘事件", "方向控制", "游戏移动"],
+          "exercises": ["实现方向控制", "创建移动游戏 "]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "title": "键盘小游戏",
+      "sections": [
+        {
+          "section": 1,
+          "title": "javascript 数据结构 数组",
+          "content": "数组是用于存储一组有序元素的数据结构。数组中的元素可以通过索引访问，索引从 0 开始。例如：var fruits = ['apple', 'banana', 'orange'];console.log(fruits[0]);fruits.push();fruits.pop();fruits.sort();console.log(fruits.length);console.log(fruits.indexOf('apple'));",
+          "keypoints": ["数组", "数据结构", "索引访问"],
+          "exercises": ["创建和操作数组", "实现数组排序"]
+        },
+        {
+          "section": 2,
+          "title": "动态生成多个div元素",
+          "content": "通过JavaScript动态生成多个div元素，例如：for (var i = 0; i < 10; i++) { var div = document.createElement('div'); div.style.left = i * 100 + 'px';div.textContent = String.fromCharCode(65 + i); document.body.appendChild(div); }",
+          "keypoints": ["动态生成元素", "使用循环创建多个元素", "DOM操作"],
+          "exercises": ["创建和操作对象", "实现对象排序"]
+        },
+        {
+          "section": 3,
+          "title": "多个div动起来",
+          "content": "通过JavaScript控制多个div元素移动，先建立一个数组，然后通过循环操作数组中的元素；然后通过定时器实现动画效果",
+          "keypoints": ["控制多个元素", "使用循环操作元素", "动画效果"],
+          "exercises": ["实现多个元素动画", "创建互动游戏"]
+        },
+        {
+          "section": 4,
+          "title": "键盘输入block消失",
+          "content": "通过键盘事件控制block元素消失，例如：document.addEventListener('keydown', function(event) { if (event.key === 'Escape') { block.style.display = 'none'; } });",
+          "keypoints": ["键盘事件", "控制元素显示隐藏", "游戏交互"],
+          "exercises": ["实现元素消失功能", "创建交互式游戏"]
+        },
+        {
+          "section": 5,
+          "title": "组合起来",
+          "content": "",
+          "keypoints": ["键盘事件", "控制元素显示隐藏", "游戏交互"],
+          "exercises": ["实现元素消失功能", "创建交互式游戏"]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "title": "键盘小游戏",
+      "sections": [
+        {
+          "section": 1,
+          "title": "界面元素 积分牌 开始游戏 暂停游戏 结束游戏",
+          "content": "学习如何创建和操作积分牌，实现开始游戏、暂停游戏和结束游戏的功能。<div id='score'>0</div> <button id='start'>开始游戏</button> <button id='pause'>暂停游戏</button> <button id='end'>结束游戏</button> <script></script>",
+          "keypoints": ["界面元素", "积分牌", "游戏控制"],
+          "exercises": ["创建积分牌", "实现游戏控制功能"]
+        },
+        {
+          "section": 2,
+          "title": "游戏区域",
+          "content": "学习如何创建游戏区域，实现游戏区域的随机生成和随机移动。<div id='game'></div> <script></script>",
+          "keypoints": ["游戏区域", "随机生成", "随机移动"],
+          "exercises": ["创建游戏区域", "实现游戏区域功能"]
+        },
+        {
+          "section": 3,
+          "title": "游戏逻辑",
+          "content": "学习如何实现游戏逻辑，实现游戏的开始、暂停、继续、结束和重置。<script></script>",
+          "keypoints": ["游戏逻辑", "游戏状态", "游戏控制"],
+          "exercises": ["实现游戏逻辑", "创建游戏功能"]
+        },
+        {
+          "section": 4,
+          "title": "游戏结束",
+          "content": "学习如何实现游戏结束，实现游戏结束的提示和重置。<script></script>",
+          "keypoints": ["游戏结束", "游戏提示", "游戏重置"],
+          "exercises": ["实现游戏结束", "创建游戏功能"]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "title": "键盘小游戏",
+      "sections": [
+        {
+          "section": 1,
+          "title": "游戏优化",
+          "content": "学习如何优化游戏性能，实现流畅的游戏体验。<script></script>",
+          "keypoints": ["游戏优化", "性能优化", "流畅体验"],
+          "exercises": ["创建游戏界面", "实现游戏功能"]
+        },
+        {
+          "section": 2,
+          "title": "界面优化",
+          "content": "学习如何优化游戏界面，提升用户体验。<script></script>",
+          "keypoints": ["界面优化", "用户体验", "视觉效果"],
+          "exercises": ["实现游戏逻辑", "创建游戏功能"]
+        },
+        {
+          "section": 3,
+          "title": "逻辑优化",
+          "content": "学习如何优化游戏逻辑，提升游戏性能。<script></script>",
+          "keypoints": ["逻辑优化", "游戏性能", "代码效率"],
+          "exercises": ["优化游戏逻辑", "提高游戏性能"]
+        }
+      ]
+    }
+  ]
+}

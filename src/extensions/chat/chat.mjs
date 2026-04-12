@@ -22,13 +22,13 @@ export async function runChat(rl, makeAgent, config) {
   const chatHistory = [];
 
   console.log(chalk.cyan(`\n进入对话模式（模型：${config.model}）`));
-  console.log(chalk.gray("输入空行或 /back 返回主菜单\n"));
+  console.log(chalk.gray("输入空行或 /back /99 返回主菜单\n"));
 
   while (true) {
     let line;
     try { line = await ask(chalk.magenta("chat >> ")); } catch { break; }
     const msg = line.trim();
-    if (!msg || msg.toLowerCase() === "/back") break;
+    if (!msg || msg.toLowerCase() === "/back" || msg === "/99") break;
     await send(msg, chatHistory, makeAgent);
   }
 

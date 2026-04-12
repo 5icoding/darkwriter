@@ -1,0 +1,7 @@
+{
+  "name": "trainParagraph",
+  "version": "1.0.0",
+  "description": "英语段落练习（抄写 / 听写 / 填空）",
+  "entry": "trainParagraph.mjs",
+  "cmd": "/train-paragraph"
+}

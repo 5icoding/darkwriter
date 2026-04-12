@@ -16,6 +16,20 @@ import { fileURLToPath, pathToFileURL } from "url";
 import { isSea } from "node:sea";
 import * as cmd from "./cmd.mjs";
 
+// ── 分类定义（顺序固定，编号固定）────────────────────────────────────────
+// plugins 字段为插件 name 列表（对应 plugin.json 中的 name 字段）
+// direct: true 表示选中该分类时直接执行第一个工具命令，跳过子菜单
+const CATEGORIES = [
+  { num: 1, icon: '🗂️ ', name: '自我管理', plugins: ['task', 'plan'],                                        direct: false },
+  { num: 2, icon: '🌍 ', name: '英语学习', plugins: ['trainWord', 'trainSentence', 'trainParagraph'],         direct: false },
+  { num: 3, icon: '📖 ', name: '语文学习', plugins: [],                                                      direct: false },
+  { num: 4, icon: '🤖 ', name: 'AI 对话',  plugins: ['chat'],                                                direct: true  },
+  { num: 5, icon: '📐 ', name: '数学学习', plugins: [],                                                      direct: false },
+  { num: 6, icon: '✍️  ', name: '写作训练', plugins: ['notepad'],                                             direct: false },
+  { num: 7, icon: '💻 ', name: '编程学习', plugins: ['vim', 'ide'],                                          direct: false },
+  { num: 8, icon: '⌨️  ', name: '基础训练', plugins: ['trainKey'],                                            direct: false },
+];
+
 // ── 静态内置插件注册表 ──────────────────────────────────────────────────────
 // esbuild 在构建时跟踪这些静态 import，将所有插件代码打包进 bundle.cjs
 import * as configPlugin   from "../plugins/config/config.mjs";
@@ -96,6 +110,43 @@ function getExtensionsDir() {
 }
 
 const _metadata = new Map();
+
+/**
+ * 根据已加载插件元数据构建分类数组。
+ * 每个 category.items 只包含实际已加载的插件条目。
+ *
+ * @param {Map} metadata  pluginManager._metadata (name → { meta, type })
+ * @returns {Array<{ num, icon, name, direct, items: Array<{ num, label, desc, command }> }>}
+ */
+function buildCategories(metadata) {
+  return CATEGORIES.map((cat, idx) => {
+    const items = [];
+    let toolNum = 1;
+    for (const pluginName of cat.plugins) {
+      const entry = metadata.get(pluginName);
+      if (!entry) continue;                          // 插件未加载，跳过
+
+      const { meta } = entry;
+      // 解析命令：优先 meta.cmd（字符串），其次 meta.groups 第一个数组的第一个元素
+      let command = null;
+      if (typeof meta.cmd === 'string') {
+        command = meta.cmd;
+      } else if (meta.groups) {
+        const firstGroup = Object.values(meta.groups)[0];
+        if (Array.isArray(firstGroup) && firstGroup.length > 0) command = firstGroup[0];
+      }
+      if (!command) continue;                        // 无法确定命令，跳过
+
+      items.push({
+        num:     toolNum++,
+        label:   meta.menuLabel ?? meta.displayName ?? pluginName,
+        desc:    meta.description ?? '',
+        command,
+      });
+    }
+    return { num: idx + 1, icon: cat.icon, name: cat.name, direct: cat.direct, items };
+  });
+}
 
 // ── 内置插件加载 ─────────────────────────────────────────────────────────────
 async function loadBuiltins(ctx, commands, startups, agentTools) {
@@ -219,7 +270,8 @@ export async function loadAll(ctx) {
   if (systemPlugins.length) console.log(`已加载系统插件：${systemPlugins.join("、")}`);
   if (userPlugins.length)   console.log(`已加载用户插件：${userPlugins.join("、")}`);
 
-  return { commands, agentTools, startups, dashboards };
+  const categories = buildCategories(_metadata);
+  return { commands, agentTools, startups, dashboards, categories };
 }
 
 /** 返回已加载的插件元数据 Map（name → { meta, type }） */

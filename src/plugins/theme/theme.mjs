@@ -18,7 +18,7 @@ import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { isSea } from "node:sea";
 import { apply, currentName, t } from "../../core/theme.mjs";
-import themeJson from "./theme.json";
+import themeJson from "./theme.json" with { type: "json" };
 
 const DEFS = themeJson.themes;
 

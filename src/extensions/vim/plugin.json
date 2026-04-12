@@ -1,0 +1,7 @@
+{
+  "name": "vim",
+  "version": "1.0.0",
+  "description": "全屏终端代码编辑器（Vim 风格）",
+  "entry": "vim.mjs",
+  "cmd": "/vim"
+}

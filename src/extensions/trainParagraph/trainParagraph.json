@@ -1,0 +1,55 @@
+{
+  "PARAGRAPH_BANK": {
+    "初级": [
+      {
+        "topic": "我的家庭",
+        "en": "I have a happy family. There are four people in my family: my father, my mother, my sister and me. My father is a doctor. He works in a hospital. My mother is a teacher. She teaches English in a middle school. My sister is five years old. She is lovely and cute. I love my family very much.",
+        "zh": "我有一个幸福的家庭。我家有四口人：父亲、母亲、妹妹和我。父亲是医生，在医院工作。母亲是老师，在一所中学教英语。妹妹五岁，可爱又讨人喜欢。我非常爱我的家庭。"
+      },
+      {
+        "topic": "我的学校生活",
+        "en": "I go to school five days a week. My school starts at eight o'clock in the morning. I have six classes every day. My favorite subject is English because it is very interesting and useful. After school, I often play basketball with my classmates. I think school life is wonderful.",
+        "zh": "我每周上五天学。学校早上八点开始上课。我每天有六节课。我最喜欢英语，因为它非常有趣且实用。放学后，我经常和同学们打篮球。我认为学校生活很精彩。"
+      },
+      {
+        "topic": "我的周末",
+        "en": "I usually get up late on weekends. After breakfast, I help my mother clean the house. In the afternoon, I often go to the library to read books. Sometimes I visit my grandparents with my parents. In the evening, I watch TV or play computer games for a while. I enjoy my weekends very much.",
+        "zh": "周末我通常起得比较晚。早饭后，我帮妈妈打扫房间。下午我经常去图书馆看书。有时我和父母一起去看祖父母。晚上我看会儿电视或玩电脑游戏。我非常享受我的周末。"
+      }
+    ],
+    "中级": [
+      {
+        "topic": "保护环境",
+        "en": "Protecting the environment is everyone's responsibility. Every day, millions of tons of waste are produced around the world. If we do not take action now, our planet will be in great danger. We should reduce the use of plastic bags and recycle waste materials. Planting more trees can also help improve the environment. Small actions can make a big difference.",
+        "zh": "保护环境是每个人的责任。每天，全世界产生数百万吨废物。如果我们现在不采取行动，我们的星球将面临巨大危险。我们应该减少使用塑料袋，回收废旧材料。多植树也有助于改善环境。小小的行动可以带来巨大的改变。"
+      },
+      {
+        "topic": "网络的利与弊",
+        "en": "The Internet has changed our lives in many ways. On one hand, it allows us to get information quickly and communicate with people all over the world. Students can learn from online courses and improve their knowledge. On the other hand, some people spend too much time on the Internet and ignore their real life. It is important to use the Internet wisely and in a balanced way.",
+        "zh": "互联网在许多方面改变了我们的生活。一方面，它让我们能快速获取信息，与世界各地的人交流。学生可以通过网络课程学习，提升知识水平。另一方面，一些人花太多时间上网，忽视了现实生活。明智而均衡地使用互联网非常重要。"
+      },
+      {
+        "topic": "读书的重要性",
+        "en": "Reading is one of the best habits a person can develop. Books open up a world of knowledge and imagination. By reading, we can learn about history, science, and different cultures. Reading also improves our vocabulary and writing skills. Even spending thirty minutes a day reading can make a great difference over time. A person who reads widely is a person who grows constantly.",
+        "zh": "阅读是一个人能养成的最好习惯之一。书籍开启了知识与想象的世界。通过阅读，我们可以了解历史、科学和不同文化。阅读还能提高我们的词汇量和写作能力。每天只需花三十分钟阅读，日积月累就会大有不同。广泛阅读的人是不断成长的人。"
+      }
+    ],
+    "高考": [
+      {
+        "topic": "科技与人类",
+        "en": "Technology has become an inseparable part of modern life. From smartphones to artificial intelligence, innovations are reshaping the way we work, communicate, and think. While technology brings great convenience, it also raises serious concerns about privacy and human connection. Scientists and engineers have a responsibility to develop technology that serves humanity rather than controls it. The key lies in finding a balance between progress and ethics.",
+        "zh": "科技已成为现代生活不可或缺的一部分。从智能手机到人工智能，创新正在重塑我们工作、沟通和思考的方式。科技带来极大便利的同时，也引发了对隐私和人际关系的严重担忧。科学家和工程师有责任开发服务于人类而非控制人类的技术。关键在于找到进步与伦理之间的平衡。"
+      },
+      {
+        "topic": "青年与担当",
+        "en": "Young people are often described as the future of society. However, the future is not simply handed to us — it must be earned through hard work, curiosity, and a sense of responsibility. Today's youth face unprecedented challenges such as climate change, social inequality, and rapid technological change. Rather than feeling overwhelmed, young people should embrace these challenges as opportunities to make meaningful contributions. The world needs not just talented individuals, but people of strong character and clear purpose.",
+        "zh": "年轻人常被称为社会的未来。然而，未来并非唾手可得，而必须通过努力、好奇心和责任感来争取。当今青年面临气候变化、社会不平等和快速技术变革等前所未有的挑战。年轻人不应被压垮，而应将这些挑战视为做出有意义贡献的机会。世界不仅需要有才华的人，更需要品格坚强、目标明确的人。"
+      },
+      {
+        "topic": "传统文化的传承",
+        "en": "Traditional culture is the foundation upon which a nation's identity is built. As globalization accelerates, many traditional customs and art forms are at risk of disappearing. It is essential that we find ways to preserve and promote our cultural heritage without freezing it in the past. Schools can play a vital role by incorporating traditional arts, music, and literature into the curriculum. At the same time, traditions must evolve to remain relevant to younger generations. Protecting culture is not about rejecting change, but about carrying wisdom forward.",
+        "zh": "传统文化是一个民族身份认同的基石。随着全球化加速，许多传统习俗和艺术形式面临消失的风险。我们必须找到方法，在不将其冻结于过去的前提下保护和弘扬文化遗产。学校可以发挥重要作用，将传统艺术、音乐和文学融入课程。同时，传统也必须与时俱进，以保持对年轻一代的吸引力。保护文化不是拒绝改变，而是将智慧传承下去。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "booktitle": "JavaScript 键盘游戏 — 从零到完整游戏",
+  "author": "陈军",
+  "description": "基于脚手架理论·最近发展区·知识空间理论重新设计。每节遵循：激活先知 → 示范完整代码 → 引导填空练习 → 独立挑战（撤除脚手架），严格遵守前驱知识依赖关系，ZPD 逐步递进，最终完成真实可运行的键盘消字游戏。",
+
+  "learning_map": {
+    "description": "知识空间依赖图（→ 表示必须先掌握）",
+    "prerequisites_chain": [
+      "HTML标签结构 → CSS定位与坐标",
+      "CSS定位与坐标 → 游戏视觉框架",
+      "JS变量与运算 → JS条件与函数",
+      "JS条件与函数 → DOM操作",
+      "DOM操作 → 定时器动画",
+      "定时器动画 → 键盘事件控制",
+      "键盘事件控制 → 数组与多元素",
+      "数组与多元素 → 完整游戏集成"
+    ]
+  },
+
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "HTML骨架 — 网页的「房间结构」",
+      "zpd_overview": "学习者已知：可能见过网页，但不了解内部结构。本章目标：能独立写出带 id 的 HTML 框架，为后续 JS 操控做准备。",
+      "sections": [
+        {
+          "section": 1,
+          "title": "标签是什么 — div / span / button 实战",
+          "prerequisites": [],
+          "zpd_note": "起点：零基础。目标：理解标签是「包裹内容的容器」，能分辨块级与行内元素的表现差异。",
+          "content": "HTML 用「标签」描述网页内容。标签像俄罗斯套娃：外层包裹内层。\n\n【完整示例 — 直接复制到 .html 文件运行】\n<!DOCTYPE html>\n<html>\n<head><meta charset=\"UTF-8\"><title>标签练习</title></head>\n<body>\n  <div>我是 div，独占一整行（块级）</div>\n  <span>我是 span</span><span>，紧挨着（行内）</span>\n  <button>点我</button>\n  <div>\n    <span>嵌套：span 在 div 里面</span>\n  </div>\n</body>\n</html>\n\n运行后观察：div 之间自动换行；两个 span 连在一行。",
+          "keypoints": [
+            "标签由 <开始标签> 内容 </结束标签> 构成",
+            "div 是块级元素，独占一行；span 是行内元素，不换行",
+            "标签可以互相嵌套，外层叫「父元素」，内层叫「子元素」",
+            "HTML 文件必须有 <!DOCTYPE html> 声明和 <html><head><body> 基本结构"
+          ],
+          "scaffold_recall": "【激活先知】你见过哪些网页？网页上有文字、按钮、图片……想想：浏览器是怎么「知道」在哪里放什么东西的？",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\n<!DOCTYPE html>\n<html>\n<head><meta charset=\"UTF-8\"></head>\n<body>\n  <___>游戏标题</___>        <!-- 用块级标签 -->\n  <___>开始</___><___>暂停</___>  <!-- 用按钮标签 -->\n  <div>\n    <___>方块在这里</___>   <!-- 行内标签 -->\n  </div>\n</body>\n</html>",
+          "exercises": [
+            "独立挑战1：不看示例，写出一个包含「标题 + 2个按钮 + 1个方块容器」的 HTML 骨架",
+            "独立挑战2：在浏览器中打开你写的文件，截图观察 div 和 span 的排列差异",
+            "思考题：如果把 <div> 改成 <span>，页面布局会有什么变化？先预测再验证"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "id 与 class — 给元素取「身份证」",
+          "prerequisites": ["第1章第1节"],
+          "zpd_note": "上一节能写 HTML 结构，本节新增「命名」能力。ZPD 跨越：从「有元素」到「能精确找到某个元素」，为第4章 JS 操控铺路。",
+          "content": "id 是唯一名字（全页只能有一个），class 是分组标签（多个元素可以同名）。\n\n【完整示例】\n<!DOCTYPE html>\n<html>\n<head>\n<style>\n  .letter-block { background: orange; width: 40px; height: 40px; }\n  #score { color: red; font-size: 24px; }\n</style>\n</head>\n<body>\n  <div id=\"score\">0</div>\n  <div class=\"letter-block\">A</div>\n  <div class=\"letter-block\">B</div>\n  <div class=\"letter-block\">C</div>\n</body>\n</html>\n\n注意：id=\"score\" 在整页只有一个（唯一）；class=\"letter-block\" 三个 div 共享同一个样式。",
+          "keypoints": [
+            "id 用于唯一标识，JS 用 getElementById('id名') 找到它",
+            "class 用于分组，多个元素可以有相同 class",
+            "CSS 中：#id名 选中 id；.class名 选中 class",
+            "命名规则：字母开头，可含数字和连字符，区分大小写"
+          ],
+          "scaffold_recall": "【激活先知】想象一个班级：每个同学有唯一的「学号」（= id），也属于某个「小组」（= class）。学号用来精确找人，小组用来批量管理。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\n<body>\n  <div ___=\"game-area\">          <!-- 唯一的游戏区域 -->\n    <div ___=\"enemy\">X</div>     <!-- 可以有多个敌人 -->\n    <div ___=\"enemy\">Y</div>\n  </div>\n  <div ___=\"scoreboard\">分数: <span ___=\"score-value\">0</span></div>\n</body>",
+          "exercises": [
+            "独立挑战：设计键盘游戏所需的 HTML 结构，为以下元素分配合理的 id 或 class：游戏区域 / 玩家方块 / 3个字母方块 / 积分显示 / 开始按钮",
+            "思考题：积分显示用 id 还是 class？为什么？字母方块用 id 还是 class？"
+          ]
+        },
+        {
+          "section": 3,
+          "title": "游戏 HTML 框架 — 综合搭建",
+          "prerequisites": ["第1章第1节", "第1章第2节"],
+          "zpd_note": "前两节能写标签和命名，本节是第一个「综合应用」检查点。目标：独立写出键盘游戏完整 HTML 骨架，后续章节将在此基础上逐步添加功能。",
+          "content": "现在综合运用 HTML 标签 + id/class，搭建键盘消字游戏的完整视觉框架。\n\n【完整示例 — 游戏骨架，后续章节会在此添加 CSS 和 JS】\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>键盘消字游戏</title>\n  <style>/* CSS 在第2章填入 */</style>\n</head>\n<body>\n  <!-- 控制栏 -->\n  <div id=\"control-bar\">\n    <button id=\"btn-start\">开始游戏</button>\n    <button id=\"btn-pause\">暂停</button>\n    <span id=\"score\">积分: 0</span>\n    <span id=\"level\">等级: 1</span>\n  </div>\n\n  <!-- 游戏区域 -->\n  <div id=\"game-area\">\n    <!-- 字母方块由 JS 动态生成 -->\n  </div>\n\n  <script>/* JS 在第3章开始填入 */</script>\n</body>\n</html>",
+          "keypoints": [
+            "注释 <!-- --> 用于说明代码意图，不显示在页面上",
+            "控制栏放按钮和状态显示；游戏区域留给 JS 动态填充",
+            "提前规划好 id 命名，JS 和 CSS 后续都会依赖这些名字",
+            "style 和 script 标签现在为空，保留位置是好习惯"
+          ],
+          "scaffold_recall": "【激活先知】回顾1.1和1.2：你已经会写标签和命名。现在想象一下键盘游戏长什么样：有积分显示、游戏区域、控制按钮……把它们转化成 HTML。",
+          "scaffold_guided": "【引导练习】在上面的完整示例基础上，添加：\n1. 一个 id=\"timer\" 的 span，显示「时间: 30」\n2. 一个 id=\"message\" 的 div，用于显示「游戏结束」提示（初始为空）\n3. 一个 id=\"btn-restart\" 的按钮「重新开始」",
+          "exercises": [
+            "独立挑战：关掉参考，从零默写键盘游戏 HTML 框架，包含控制栏、游戏区域、至少4个有意义命名的 id",
+            "检验标准：用浏览器打开，能看到按钮和文字布局（此时无样式，但结构正确）"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "CSS 定位 — 把元素放到「精确坐标」",
+      "zpd_overview": "学习者已知：HTML 标签和 id/class 命名。本章目标：用 CSS position 精确控制元素的像素级位置，能画出游戏中的方块角色。",
+      "sections": [
+        {
+          "section": 1,
+          "title": "三种定位方式对比 — static / absolute / fixed",
+          "prerequisites": ["第1章第1节", "第1章第2节"],
+          "zpd_note": "上一章只会写 HTML 结构，元素按默认流排列。本节目标：理解 position 属性让元素「脱离默认流」，能用 fixed 把元素钉在屏幕固定位置。",
+          "content": "默认情况下元素从上到下排列（static）。position 属性可以改变这种行为。\n\n【三种方式对比示例 — 运行观察差异】\n<style>\n  .box { width: 60px; height: 60px; color: white; text-align: center; line-height: 60px; }\n  #box-static   { background: gray; }                          /* 默认流 */\n  #box-absolute { background: blue; position: absolute; top: 20px; left: 200px; } /* 相对父元素 */\n  #box-fixed    { background: red;  position: fixed;    top: 10px; right: 10px; } /* 相对屏幕 */\n</style>\n<div id=\"box-static\">流</div>\n<div id=\"box-absolute\">绝对</div>\n<div id=\"box-fixed\">固定</div>\n\n观察：滚动页面时，red 方块始终在右上角（fixed）；blue 方块和页面一起滚动（absolute）。\n\n游戏结论：字母方块用 position: absolute 在游戏区域内自由移动；控制栏用 position: fixed 钉在顶部。",
+          "keypoints": [
+            "static：默认，从上到下排列，top/left 无效",
+            "absolute：相对最近的「定位父元素」定位（父元素需有 position: relative）",
+            "fixed：相对浏览器窗口定位，滚动页面也不动",
+            "top/left/right/bottom 只对 absolute/fixed/relative 生效"
+          ],
+          "scaffold_recall": "【激活先知】想象在一张白纸上贴贴纸：static 是按顺序贴；absolute 是在纸上任意位置贴；fixed 是贴在桌子上（纸可以移动但贴纸不动）。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\n<style>\n  #game-area {\n    position: ___;   /* 让子元素能用 absolute 定位 */\n    width: 600px; height: 400px;\n    background: #111; border: 2px solid #444;\n  }\n  .letter-block {\n    position: ___;   /* 在游戏区域内自由定位 */\n    width: 40px; height: 40px;\n    background: orange;\n  }\n  #control-bar {\n    position: ___;   /* 钉在屏幕顶部 */\n    top: 0; left: 0; width: 100%;\n    background: #222; color: white; padding: 8px;\n  }\n</style>",
+          "exercises": [
+            "独立挑战：创建一个 400×300 的游戏区域（黑色背景），在其中放3个 40×40 的橙色方块，分别定位在左上角、中间、右下角",
+            "思考题：如果游戏区域没有设置 position: relative，字母方块用 position: absolute 时会定位到哪里？"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "top / left / width / height — 像素级坐标控制",
+          "prerequisites": ["第2章第1节"],
+          "zpd_note": "上一节知道了 position 的类型，本节学会用数字精确控制位置和大小。ZPD 关键：理解 CSS 坐标系（左上角为原点），为后续 JS 动态修改坐标做准备。",
+          "content": "在 position: absolute 下，top 是距上边缘的距离，left 是距左边缘的距离。\n\n【坐标系示例】\n<style>\n  #area { position: relative; width: 400px; height: 300px; background: #1a1a2e; }\n  .dot  { position: absolute; width: 10px; height: 10px; background: red; border-radius: 50%; }\n  #dot-origin    { top: 0;   left: 0;   background: yellow; } /* 左上角原点 */\n  #dot-center    { top: 145px; left: 195px; }                 /* 近似中心 */\n  #dot-corner    { top: 290px; left: 390px; }                 /* 右下角 */\n</style>\n<div id=\"area\">\n  <div class=\"dot\" id=\"dot-origin\"></div>\n  <div class=\"dot\" id=\"dot-center\"></div>\n  <div class=\"dot\" id=\"dot-corner\"></div>\n</div>\n\n规律：top = 纵坐标（向下为正），left = 横坐标（向右为正）。\n方块水平居中公式：left = (父宽 - 自身宽) / 2",
+          "keypoints": [
+            "坐标原点在父元素左上角，top 向下增大，left 向右增大",
+            "width / height 设置元素尺寸，游戏方块通常用固定像素值",
+            "JS 读取位置用 parseInt(el.style.left) || 0（处理初始为空的情况）",
+            "方块完全离开右边界条件：parseInt(el.style.left) > 父元素宽度"
+          ],
+          "scaffold_recall": "【激活先知】数学课的坐标轴：x 轴向右，y 轴向上。CSS 坐标 left 和 x 轴相同，但 top 和 y 轴相反（向下增大）。画一张纸，标出几个坐标点来理解。",
+          "scaffold_guided": "【引导练习 — 计算坐标，填写 ___ 处】\n/* 游戏区域 600×400，字母方块 40×40 */\n.letter-block {\n  position: absolute;\n  width: 40px; height: 40px;\n  line-height: 40px; text-align: center;\n  background: #f8b500; color: #111; font-size: 20px;\n}\n/* 放在游戏区域顶部水平居中 */\n#block-A { top: ___px; left: ___px; }  /* 计算：top=0, left=(600-40)/2 */\n/* 放在游戏区域右下角 */\n#block-B { top: ___px; left: ___px; }  /* 计算：top=400-40, left=600-40 */",
+          "exercises": [
+            "独立挑战：用 CSS 在 600×400 游戏区域内，将5个字母方块排成一排（间距相等），不用看参考",
+            "计算题：字母方块宽40px，游戏区域宽600px，5个方块均匀排列时，每个方块的 left 值分别是多少？"
+          ]
+        },
+        {
+          "section": 3,
+          "title": "游戏视觉框架完成版 — CSS 综合实战",
+          "prerequisites": ["第1章第3节", "第2章第1节", "第2章第2节"],
+          "zpd_note": "前两节会用 position 和坐标，本节是第一个「完整可视游戏界面」检查点。目标：不借助 JS，纯 HTML+CSS 呈现键盘游戏的视觉外观。",
+          "content": "把第1章的 HTML 框架和第2章的 CSS 定位结合，完成静态游戏界面。\n\n【完整示例 — 可运行的游戏视觉框架】\n<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<style>\n  body { margin: 0; background: #0d0d1a; font-family: monospace; }\n\n  #control-bar {\n    position: fixed; top: 0; left: 0; width: 100%;\n    background: #1a1a2e; color: #f8b500;\n    padding: 8px 16px; display: flex; gap: 20px; align-items: center;\n    border-bottom: 2px solid #f8b500;\n  }\n  #control-bar button {\n    background: #f8b500; color: #0d0d1a;\n    border: none; padding: 4px 12px; cursor: pointer; font-size: 14px;\n  }\n\n  #game-area {\n    position: relative;\n    width: 600px; height: 400px;\n    background: #111122; border: 2px solid #333;\n    margin: 60px auto 0;  /* 60px 避开控制栏 */\n  }\n\n  .letter-block {\n    position: absolute;\n    width: 44px; height: 44px;\n    background: #e94560; color: white;\n    font-size: 22px; font-weight: bold;\n    line-height: 44px; text-align: center;\n    border-radius: 4px;\n  }\n</style>\n</head>\n<body>\n  <div id=\"control-bar\">\n    <button id=\"btn-start\">▶ 开始</button>\n    <button id=\"btn-pause\">⏸ 暂停</button>\n    <span>积分: <strong id=\"score\">0</strong></span>\n    <span>等级: <strong id=\"level\">1</strong></span>\n  </div>\n  <div id=\"game-area\">\n    <div class=\"letter-block\" style=\"top:20px; left:50px\">A</div>\n    <div class=\"letter-block\" style=\"top:20px; left:150px; background:#4ecdc4\">B</div>\n    <div class=\"letter-block\" style=\"top:20px; left:250px; background:#45b7d1\">C</div>\n  </div>\n</body>\n</html>",
+          "keypoints": [
+            "控制栏用 position: fixed 固定在顶部，游戏区域用 margin-top 避开",
+            "游戏区域用 position: relative 作为字母方块的定位基准",
+            "display: flex + gap 快速实现控制栏水平布局",
+            "style=\"top:Xpx; left:Xpx\" 内联样式是 JS 后续动态修改位置的目标"
+          ],
+          "scaffold_recall": "【激活先知】回顾第1章的 HTML 框架和第2章的定位知识。现在就是把它们拼在一起的时候了。",
+          "scaffold_guided": "【引导练习】在上面完整示例基础上添加：\n1. 游戏结束遮罩层（position: absolute，覆盖整个游戏区域，半透明黑色，居中显示「游戏结束」文字）\n2. 给字母方块添加 CSS 动画：从顶部缓慢下落（用 transition: top 0.1s 预留）",
+          "exercises": [
+            "独立挑战：不参考示例，从零写出游戏视觉框架（控制栏+游戏区域+3个字母方块），颜色和布局自由发挥",
+            "拓展：如何让游戏区域在页面水平居中？width 已知时用什么 CSS 属性？"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "JavaScript 基础 — 给游戏一个「大脑」",
+      "zpd_overview": "学习者已知：HTML 结构和 CSS 定位。本章不涉及 DOM 操作，专注 JS 语言本身：变量、运算、条件、函数。目标：写出能计算游戏逻辑的纯 JS 代码。",
+      "sections": [
+        {
+          "section": 1,
+          "title": "变量 — 存储游戏状态",
+          "prerequisites": ["第1章第3节"],
+          "zpd_note": "编程新手的核心 ZPD 跨越：从「代码是一行命令」到「变量是存储数据的容器」。游戏中所有状态（位置、积分、生命值）都需要变量。",
+          "content": "变量是存储数据的「盒子」，盒子有名字，可以存入和读取值。\n\n【完整示例 — 在浏览器控制台(F12)运行】\n// 声明并赋值\nlet score = 0;          // 积分，初始为0\nlet playerX = 100;      // 玩家横坐标\nlet gameRunning = false; // 游戏是否运行中\nlet currentLevel = 1;\n\n// 修改变量\nscore = score + 10;     // 加分\nscore += 10;            // 简写，效果相同\nplayerX += 5;           // 向右移动5px\ngameRunning = true;     // 游戏开始\n\n// 读取变量\nconsole.log('当前积分:', score);  // 输出: 当前积分: 20\nconsole.log('位置:', playerX);   // 输出: 位置: 105\n\n// let vs const\nconst BLOCK_SIZE = 44;  // 方块大小固定不变，用 const\nlet blockX = 200;       // 方块位置会变，用 let\n\n// 字符串变量\nlet playerName = '玩家1';\nlet message = '游戏开始！积分: ' + score;  // 字符串拼接\nconsole.log(message);",
+          "keypoints": [
+            "let 声明可变变量，const 声明不可变常量（游戏配置用 const）",
+            "+= -= *= /= 是自身运算的简写：score += 10 等于 score = score + 10",
+            "变量名遵守驼峰命名法：playerX / gameRunning / blockCount",
+            "游戏状态变量清单：score（积分）/ level（等级）/ isRunning（是否运行）/ blockX/blockY（方块坐标）"
+          ],
+          "scaffold_recall": "【激活先知】电子游戏里有「血量」「弹药」「金币」……这些数字在游戏过程中会变化。变量就是存储这些「会变化的数字」的地方。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处，在浏览器控制台验证】\nlet ___ = 0;        // 游戏积分\nlet ___ = 30;       // 倒计时秒数（会递减）\nconst ___ = 600;    // 游戏区域宽度（固定）\nconst ___ = 400;    // 游戏区域高度（固定）\nlet ___ = false;    // 游戏是否暂停\n\n___ += 5;           // 积分增加5\n___ -= 1;           // 倒计时减1\nconsole.log('积分:', ___, '剩余时间:', ___);",
+          "exercises": [
+            "独立挑战：定义一套完整的键盘游戏变量（至少6个），并写出「加分」「减时」「升级」三种状态变化的代码",
+            "调试练习：在浏览器控制台运行你的代码，用 console.log 验证每步结果"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "条件判断 — 游戏规则的实现方式",
+          "prerequisites": ["第3章第1节"],
+          "zpd_note": "有了变量，现在学「根据变量值做不同事情」。ZPD 跨越：从「顺序执行」到「分支执行」。游戏中所有规则（血量归零→死亡，积分达标→升级）都是条件判断。",
+          "content": "if/else 根据条件选择执行路径，是游戏规则的核心表达方式。\n\n【完整示例 — 游戏场景中的条件判断】\nlet score = 85;\nlet lives = 1;\nlet blockY = 350;  // 字母方块当前纵坐标\nconst GAME_HEIGHT = 400;\n\n// 场景1：方块是否触底（游戏失败条件）\nif (blockY >= GAME_HEIGHT) {\n  console.log('方块触底！扣血');\n  lives -= 1;\n  if (lives <= 0) {\n    console.log('游戏结束');\n  }\n}\n\n// 场景2：多分支判断（等级评定）\nif (score >= 100) {\n  console.log('S级 — 完美');\n} else if (score >= 80) {\n  console.log('A级 — 优秀');  // 执行这里（score=85）\n} else if (score >= 60) {\n  console.log('B级 — 良好');\n} else {\n  console.log('C级 — 继续努力');\n}\n\n// 场景3：逻辑运算符\nlet isRunning = true;\nlet isPaused = false;\nif (isRunning && !isPaused) {\n  console.log('游戏正在运行中');  // && 且，! 非\n}",
+          "keypoints": [
+            "if (条件) { 执行 } else { 否则执行 } 是最基本的分支结构",
+            "比较运算符：>= <= > < === !== （=== 是严格相等，推荐使用）",
+            "逻辑运算符：&& 且，|| 或，! 非",
+            "游戏常见条件：方块触底、生命归零、积分达到升级线、按键匹配字母"
+          ],
+          "scaffold_recall": "【激活先知】打游戏时你会「如果血量为0就死亡」「如果收集了金币就加分」——这些「如果…就…」就是条件判断。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\nlet blockY = 380;\nlet score = 120;\nconst GAME_HEIGHT = 400;\nconst LEVEL_UP_SCORE = 100;\n\n// 检查方块是否触底\nif (blockY ___ GAME_HEIGHT) {\n  console.log('触底！游戏失败');\n}\n\n// 检查是否达到升级条件\nif (score ___ LEVEL_UP_SCORE) {\n  console.log('升级！');\n} ___ {\n  console.log('继续努力，还差', LEVEL_UP_SCORE - score, '分');\n}",
+          "exercises": [
+            "独立挑战：写出键盘游戏的「按键匹配判断」逻辑：输入的字母等于方块上的字母→消除（score+=10）；不等→无效",
+            "拓展：写出「游戏结束条件」：lives <= 0 OR timer <= 0，满足任一条件都触发游戏结束"
+          ]
+        },
+        {
+          "section": 3,
+          "title": "函数 — 将重复动作打包成工具",
+          "prerequisites": ["第3章第1节", "第3章第2节"],
+          "zpd_note": "有了变量和条件，代码开始变长。ZPD 跨越：从「一大段代码」到「命名的、可复用的函数」。游戏中移动方块、检查碰撞、加分等都应该封装成函数。",
+          "content": "函数是「打包好的一段代码」，取个名字，需要时调用。\n\n【完整示例 — 游戏功能函数】\n// 函数定义\nfunction addScore(points) {        // points 是参数（输入）\n  score += points;\n  if (score % 100 === 0) {         // 每100分升级\n    level += 1;\n    console.log('升级到', level, '级！');\n  }\n  return score;                   // 返回值（输出）\n}\n\nfunction isBlockOutOfBounds(y) {\n  return y >= GAME_HEIGHT;         // 返回 true 或 false\n}\n\nfunction resetBlock() {            // 无参数无返回值的函数\n  let randomX = Math.floor(Math.random() * 560); // 随机横坐标(0-560)\n  console.log('新方块位置:', randomX);\n  return randomX;\n}\n\n// 函数调用\nlet score = 0, level = 1;\nconst GAME_HEIGHT = 400;\n\naddScore(10);\naddScore(10);\nconsole.log('触底?', isBlockOutOfBounds(350)); // false\nconsole.log('触底?', isBlockOutOfBounds(410)); // true\nlet newX = resetBlock();\nconsole.log('新X坐标:', newX);",
+          "keypoints": [
+            "function 函数名(参数) { 函数体 return 返回值; } 是基本语法",
+            "参数是函数的「输入」，return 是函数的「输出」",
+            "Math.random() 返回 0~1 的随机小数；Math.floor() 向下取整",
+            "游戏函数命名规范：动词开头，如 addScore / moveBlock / checkCollision / resetGame"
+          ],
+          "scaffold_recall": "【激活先知】做饭的「食谱」就像函数：有名字（红烧肉），有材料（参数），有步骤（函数体），有结果（返回值）。每次想做这道菜，只需要「调用」食谱，不用重新想步骤。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\n// 移动方块（y坐标每次下移 speed 像素）\nfunction ___(blockY, speed) {\n  return blockY + ___;\n}\n\n// 检查按键是否与方块字母匹配\nfunction ___(pressedKey, blockLetter) {\n  return pressedKey.___ === blockLetter.___; // 统一转小写比较\n}\n\n// 生成随机字母（A-Z）\nfunction ___() {\n  let code = Math.floor(Math.random() * ___) + 65; // A=65, Z=90\n  return String.fromCharCode(___);\n}\n\n// 测试\nconsole.log(moveBlock(100, 3));          // 期望: 103\nconsole.log(isMatch('a', 'A'));          // 期望: true\nconsole.log(generateLetter());          // 期望: 随机字母",
+          "exercises": [
+            "独立挑战：写出完整的游戏工具函数库（不需要 DOM），包含：moveBlock / isMatch / generateLetter / addScore / checkGameOver",
+            "测试每个函数，用 console.log 验证各种边界情况（如积分满100升级，方块恰好在边界）"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "title": "DOM 操作 — JavaScript 控制 HTML 元素",
+      "zpd_overview": "学习者已知：JS 基础（变量/条件/函数）和 CSS 定位。本章是「JS 与 HTML 连接」的关键章节。目标：能用 JS 找到任意 HTML 元素，修改其位置、文字、显隐。",
+      "sections": [
+        {
+          "section": 1,
+          "title": "getElementById — 找到元素",
+          "prerequisites": ["第1章第2节", "第3章第1节"],
+          "zpd_note": "JS 和 HTML 是独立的，本节建立它们的「桥梁」。ZPD 跨越：从「JS 只在控制台打印」到「JS 能找到并控制页面元素」。",
+          "content": "getElementById 是 JS 进入 HTML 世界的「门」。\n\n【完整示例】\n<!DOCTYPE html>\n<html>\n<head><meta charset=\"UTF-8\"></head>\n<body>\n  <div id=\"score\">0</div>\n  <div id=\"game-area\" style=\"width:400px;height:300px;background:#111;position:relative\">\n    <div id=\"block-A\" class=\"letter-block\" style=\"position:absolute;top:10px;left:50px;background:orange;width:40px;height:40px;line-height:40px;text-align:center\">A</div>\n  </div>\n  <script>\n    // 找到元素（找不到时返回 null，要注意检查）\n    const scoreEl  = document.getElementById('score');\n    const gameArea = document.getElementById('game-area');\n    const blockA   = document.getElementById('block-A');\n\n    // 读取元素信息\n    console.log('score 元素:', scoreEl);\n    console.log('blockA 的标签名:', blockA.tagName);  // 'DIV'\n\n    // 注意：id 写错会得到 null，.style 操作 null 会报错\n    const wrong = document.getElementById('Score'); // 大小写敏感！\n    console.log('找错了:', wrong);  // null\n  </script>\n</body>\n</html>",
+          "keypoints": [
+            "document.getElementById('id名') 返回对应元素，找不到返回 null",
+            "id 名称区分大小写，'score' 和 'Score' 是不同的",
+            "通常在 </body> 前写 script，确保 HTML 元素已加载完毕",
+            "获取元素后存入变量（const 推荐），避免重复查找"
+          ],
+          "scaffold_recall": "【激活先知】图书馆里，每本书都有唯一的「索书号」（= id）。getElementById 就是「按索书号取书」。书（元素）取到手后，才能翻阅（读取）或修改。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\n<body>\n  <div id=\"score\">积分: 0</div>\n  <div id=\"game-area\">游戏区域</div>\n  <div id=\"btn-start\">开始</div>\n  <script>\n    const scoreEl  = document.___('___');\n    const gameArea = document.___('___');\n    const btnStart = document.___('___');\n\n    console.log('找到积分元素:', ___ !== null);  // 期望: true\n    console.log('游戏区域标签:', ___.tagName);   // 期望: 'DIV'\n  </script>\n</body>",
+          "exercises": [
+            "独立挑战：在第2章的游戏框架 HTML 中，添加 script 标签，用 getElementById 找到所有有 id 的元素并打印到控制台",
+            "错误练习：故意写错一个 id，观察 null 是什么，思考如何防止「操作 null 导致报错」"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "修改样式与内容 — 让元素「动起来」",
+          "prerequisites": ["第4章第1节"],
+          "zpd_note": "能找到元素，本节学会「改变」它。ZPD 跨越：从「静态 HTML」到「JS 可以实时改变任何元素的位置、颜色、文字」，这是实现游戏动画的基础。",
+          "content": "找到元素后，通过 .style 修改 CSS 属性，通过 .textContent 修改文字。\n\n【完整示例 — 模拟游戏中的实时更新】\nconst scoreEl = document.getElementById('score');\nconst blockEl = document.getElementById('block-A');\n\n// 修改文字内容\nscoreEl.textContent = '积分: 50';    // 纯文字（推荐，安全）\nscoreEl.innerHTML  = '积分: <b>50</b>'; // 可以含 HTML 标签\n\n// 修改 CSS 样式（注意：CSS 连字符转为驼峰）\nblockEl.style.left            = '200px';  // CSS: left\nblockEl.style.top             = '100px';  // CSS: top\nblockEl.style.backgroundColor = 'red';   // CSS: background-color\nblockEl.style.display         = 'none';  // 隐藏元素\nblockEl.style.display         = '';      // 恢复显示（设为空字符串 = 删除内联样式）\n\n// 读取当前位置（注意：style.left 是字符串 '200px'，需要 parseInt）\nlet currentLeft = parseInt(blockEl.style.left) || 0;\nconsole.log('当前 left:', currentLeft); // 200（数字）\n\n// 综合：让方块向右移动10px\nblockEl.style.left = (parseInt(blockEl.style.left) || 0) + 10 + 'px';",
+          "keypoints": [
+            "element.style.属性名 = '值' 修改样式（CSS 连字符写法转驼峰：background-color → backgroundColor）",
+            "element.textContent = '文字' 修改纯文字内容（比 innerHTML 更安全）",
+            "parseInt(el.style.left) || 0 将 '200px' 转为数字 200，|| 0 处理初始空值",
+            "el.style.display = 'none' 隐藏；el.style.display = '' 恢复（不要写 'block'，避免覆盖原样式）"
+          ],
+          "scaffold_recall": "【激活先知】你已经会写 CSS 修改样式。现在 JS 做同样的事，只是用代码而不是手写 CSS 文件——最大的好处是可以「根据游戏状态动态修改」。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\nconst blockEl = document.getElementById('block-A');\nconst scoreEl = document.getElementById('score');\n\n// 1. 将方块移到坐标 (150, 80)\nblockEl.___.left = '___px';\nblockEl.___.top  = '___px';\n\n// 2. 将积分显示改为 「积分: 30」\nscoreEl.___ = '积分: 30';\n\n// 3. 让方块再向下移动 5px（先读取再加5）\nblockEl.style.top = (parseInt(___.___.top) || 0) + ___ + 'px';\n\n// 4. 隐藏方块（被消除时）\nblockEl.style.___ = 'none';",
+          "exercises": [
+            "独立挑战：写一个函数 renderScore(n)，调用后将页面上 id='score' 的元素内容更新为「积分: n」",
+            "进阶挑战：写一个函数 moveBlockDown(blockEl, speed)，调用一次让方块下移 speed 像素，连续调用10次观察效果"
+          ]
+        },
+        {
+          "section": 3,
+          "title": "动态创建元素 — 让 JS 生成 HTML",
+          "prerequisites": ["第4章第2节"],
+          "zpd_note": "前两节是「找到已有元素并修改」，本节学「从无到有创建元素」。ZPD 跨越：游戏中字母方块不是写死的，而是 JS 随机生成的，这就需要 createElement + appendChild。",
+          "content": "document.createElement 创建新元素，appendChild 将它插入页面。\n\n【完整示例 — 动态创建字母方块】\nconst gameArea = document.getElementById('game-area');\n\n// 创建一个字母方块\nfunction createLetterBlock(letter, x, y) {\n  const block = document.createElement('div');    // 创建 div\n\n  // 设置样式\n  block.style.position   = 'absolute';\n  block.style.left       = x + 'px';\n  block.style.top        = y + 'px';\n  block.style.width      = '44px';\n  block.style.height     = '44px';\n  block.style.background = '#e94560';\n  block.style.color      = 'white';\n  block.style.fontSize   = '22px';\n  block.style.lineHeight = '44px';\n  block.style.textAlign  = 'center';\n  block.style.borderRadius = '4px';\n\n  // 设置内容和唯一标识\n  block.textContent     = letter;\n  block.dataset.letter  = letter.toLowerCase(); // 用于后续按键匹配\n\n  // 插入游戏区域\n  gameArea.appendChild(block);\n  return block;  // 返回引用，后续可以操作它\n}\n\n// 移除元素\nfunction removeBlock(block) {\n  gameArea.removeChild(block);\n}\n\n// 测试\nconst blockA = createLetterBlock('A', 100, 20);\nconst blockB = createLetterBlock('B', 200, 20);\nsetTimeout(() => removeBlock(blockA), 2000); // 2秒后移除",
+          "keypoints": [
+            "document.createElement('div') 创建元素（仅在内存中，还不在页面上）",
+            "parentEl.appendChild(childEl) 将元素插入 DOM 树（此时才出现在页面上）",
+            "parentEl.removeChild(childEl) 从页面移除元素",
+            "el.dataset.xxx = '值' 存储自定义数据（用于标识方块字母），读取用 el.dataset.xxx"
+          ],
+          "scaffold_recall": "【激活先知】document.createElement 像「从仓库取出一个空盒子」；设置 style 和 textContent 是「给盒子贴标签」；appendChild 是「把盒子放到货架上（页面）」。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\nfunction createBlock(letter, x) {\n  const block = document.___('___');  // 创建 div\n  block.textContent = ___;\n  block.style.position = '___';\n  block.style.left = ___ + 'px';   // x 坐标\n  block.style.top  = '___px';      // 初始在顶部\n  block.style.width = block.style.height = '44px';\n  block.style.background = '#e94560';\n  block.style.color = 'white';\n  block.style.lineHeight = block.style.textAlign = ...;\n  document.getElementById('game-area').___( ___ );  // 插入\n  return block;\n}",
+          "exercises": [
+            "独立挑战：写 createBlock(letter, x) 函数，不看参考，创建并返回一个带样式的字母方块 div",
+            "进阶：写 removeBlock(block) 函数，再写一个测试：创建5个方块，3秒后逐一移除"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "title": "定时器 — 游戏的「心跳」",
+      "zpd_overview": "学习者已知：JS 基础 + DOM 操作。本章引入时间维度，让静止的元素「自动移动」。目标：用 setInterval 实现方块从顶部落下的游戏主循环。",
+      "sections": [
+        {
+          "section": 1,
+          "title": "setInterval — 每隔固定时间执行一次",
+          "prerequisites": ["第3章第3节"],
+          "zpd_note": "前面所有代码都是「立即执行一次」。ZPD 跨越：理解「定时器让代码持续反复执行」，这是游戏主循环的核心机制。",
+          "content": "setInterval(函数, 毫秒数) 每隔指定时间反复调用函数，返回一个定时器 ID 用于停止。\n\n【完整示例 — 控制台观察定时器行为】\n// 基本用法\nlet count = 0;\nconst timerId = setInterval(function() {\n  count += 1;\n  console.log('tick #' + count);  // 每500ms打印一次\n  if (count >= 5) {\n    clearInterval(timerId);         // 打印5次后停止\n    console.log('定时器已停止');\n  }\n}, 500); // 每500毫秒(0.5秒)执行一次\n\n// 游戏场景：计时器倒计时\nlet timeLeft = 30;\nconst countdown = setInterval(function() {\n  timeLeft -= 1;\n  document.getElementById('timer').textContent = '时间: ' + timeLeft;\n  if (timeLeft <= 0) {\n    clearInterval(countdown);\n    console.log('时间到！游戏结束');\n  }\n}, 1000); // 每1000毫秒(1秒)执行一次\n\n// clearInterval 停止定时器\n// clearTimeout  停止 setTimeout（延迟执行）",
+          "keypoints": [
+            "setInterval(fn, ms) 每隔 ms 毫秒执行一次 fn，返回定时器 ID",
+            "clearInterval(id) 停止定时器（必须保存 id 才能停止）",
+            "游戏帧率：16ms ≈ 60fps（流畅），33ms ≈ 30fps（够用），100ms 以上会感觉卡顿",
+            "setTimeout(fn, ms) 是「延迟执行一次」；setInterval 是「反复执行」"
+          ],
+          "scaffold_recall": "【激活先知】闹钟每天早上7点响（setInterval）；定时炸弹只响一次（setTimeout）；按下停止按钮（clearInterval）。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\nlet score = 0;\nconst timerId = ___(function() {\n  score += ___;\n  console.log('自动加分，当前积分:', score);\n  if (score >= ___) {\n    ___(timerId);  // 积分达到50后停止\n    console.log('达到目标！');\n  }\n}, ___); // 每200毫秒执行一次",
+          "exercises": [
+            "独立挑战：写一个30秒倒计时，每秒更新页面上 id='timer' 的显示，归零时打印「游戏结束」并停止定时器",
+            "实验：把间隔改成 16（约60fps），观察与 500ms 有何不同，理解游戏帧率概念"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "方块自动下落 — 定时器 + DOM 综合",
+          "prerequisites": ["第4章第2节", "第5章第1节"],
+          "zpd_note": "定时器和 DOM 操作的第一次结合。ZPD 跨越：从「会分别用定时器和 DOM」到「组合实现动画」——这是理解游戏主循环的核心时刻。",
+          "content": "每次定时器触发时，读取方块当前位置，加上速度值，更新位置，形成动画。\n\n【完整示例 — 方块从顶部落到底部】\n<!DOCTYPE html>\n<html>\n<head><meta charset=\"UTF-8\">\n<style>\n  #game-area { position: relative; width: 400px; height: 300px; background: #111; }\n  #block { position: absolute; width: 44px; height: 44px; background: #e94560;\n            top: 0; left: 180px; line-height: 44px; text-align: center; color: white; font-size: 20px; }\n</style>\n</head>\n<body>\n  <div id=\"game-area\"><div id=\"block\">A</div></div>\n  <script>\n    const block    = document.getElementById('block');\n    const gameArea = document.getElementById('game-area');\n    const SPEED    = 3;   // 每帧下移3px\n    const AREA_H   = 300; // 游戏区域高度\n    const BLOCK_H  = 44;\n\n    const timer = setInterval(function() {\n      // 1. 读取当前 top（字符串转数字）\n      let currentTop = parseInt(block.style.top) || 0;\n\n      // 2. 检查是否触底\n      if (currentTop + BLOCK_H >= AREA_H) {\n        clearInterval(timer);\n        block.style.background = 'gray';\n        console.log('触底！游戏失败');\n        return; // 不再移动\n      }\n\n      // 3. 更新位置\n      block.style.top = (currentTop + SPEED) + 'px';\n    }, 33); // 约30fps\n  </script>\n</body>\n</html>",
+          "keypoints": [
+            "游戏主循环模式：读取状态 → 更新逻辑 → 渲染到DOM → 等待下一帧",
+            "触底检测：parseInt(block.style.top) + BLOCK_HEIGHT >= GAME_HEIGHT",
+            "parseInt(el.style.top) || 0 处理初始值为空的情况",
+            "速度变量 SPEED 控制方块下落速度，可随等级提升增大"
+          ],
+          "scaffold_recall": "【激活先知】动画原理：快速连续显示多张静止图片（帧），眼睛感受为运动。每帧小改变位置 = 流畅动画。setInterval 就是「翻页机」，每隔一段时间翻一页。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\nconst block = document.getElementById('block');\nconst SPEED = 3, AREA_H = 400, BLOCK_H = 44;\n\nconst timer = setInterval(function() {\n  let top = ___(block.style.top) || 0;  // 读取当前位置\n\n  if (top + BLOCK_H >= AREA_H) {        // 触底检测\n    ___(timer);                          // 停止定时器\n    return;\n  }\n\n  block.style.top = (top + ___) + 'px'; // 更新位置\n}, 33);",
+          "exercises": [
+            "独立挑战：不参考示例，实现「方块从顶部落下，触底后重置到顶部随机横坐标，继续下落（无限循环）」",
+            "进阶：让方块每落到底部速度加 0.5，模拟游戏难度递增"
+          ]
+        },
+        {
+          "section": 3,
+          "title": "游戏主循环设计 — 状态驱动",
+          "prerequisites": ["第5章第2节"],
+          "zpd_note": "单个方块会动了，本节引入「游戏状态」控制主循环的启停。ZPD 跨越：从「直接操作」到「状态机管理」，是游戏工程化的重要一步。",
+          "content": "用 gameState 对象集中管理游戏状态，主循环根据状态决定行为。\n\n【完整示例 — 状态驱动的主循环框架】\nconst gameState = {\n  running:   false,\n  paused:    false,\n  score:     0,\n  level:     1,\n  timer:     null,   // 存储定时器 ID\n  blocks:    [],     // 所有活跃方块\n};\n\nfunction startGame() {\n  if (gameState.running) return;  // 防止重复启动\n  gameState.running = true;\n  gameState.score   = 0;\n  gameState.timer   = setInterval(gameTick, 33);\n  console.log('游戏开始');\n}\n\nfunction pauseGame() {\n  if (!gameState.running) return;\n  gameState.paused = !gameState.paused;\n  console.log(gameState.paused ? '已暂停' : '已继续');\n}\n\nfunction stopGame() {\n  clearInterval(gameState.timer);\n  gameState.timer   = null;\n  gameState.running = false;\n  console.log('游戏结束，最终积分:', gameState.score);\n}\n\nfunction gameTick() {\n  if (gameState.paused) return;  // 暂停时跳过本帧\n  // 这里放每帧的游戏逻辑（方块移动、碰撞检测等）\n  moveAllBlocks();\n  checkCollisions();\n}\n\nfunction moveAllBlocks() { /* 第7章实现 */ }\nfunction checkCollisions() { /* 第7章实现 */ }\n\n// 按钮绑定\ndocument.getElementById('btn-start').addEventListener('click', startGame);\ndocument.getElementById('btn-pause').addEventListener('click', pauseGame);",
+          "keypoints": [
+            "gameState 对象集中存储所有游戏状态，避免全局变量散落各处",
+            "startGame / pauseGame / stopGame 是游戏状态机的三个转换动作",
+            "gameTick 是主循环体，每帧调用一次，内部先检查 paused",
+            "将定时器 ID 存在 gameState.timer 中，确保能正确清除"
+          ],
+          "scaffold_recall": "【激活先知】交通灯有三个状态：红灯/黄灯/绿灯。游戏也有状态：未开始/运行中/暂停/结束。所有代码的行为都应该根据「当前状态」来决定。",
+          "scaffold_guided": "【引导练习】基于上面的 gameState 框架，补充实现：\n1. stopGame 函数中，清除页面上所有方块（提示：遍历 gameState.blocks 并调用 removeChild）\n2. 在 gameTick 中，每50帧生成一个新方块（提示：需要一个帧计数器变量）",
+          "exercises": [
+            "独立挑战：写出完整的游戏状态机（不包含渲染逻辑），包含 gameState 对象、start/pause/stop 函数，并绑定到页面按钮",
+            "测试：点击开始→暂停→继续→停止，用 console.log 观察状态变化是否符合预期"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "title": "键盘事件 — 让玩家控制游戏",
+      "zpd_overview": "学习者已知：DOM 操作 + 定时器。本章引入「用户输入」，是玩家与游戏交互的关键。目标：能监听键盘事件，识别按下的字母，触发游戏消除逻辑。",
+      "sections": [
+        {
+          "section": 1,
+          "title": "addEventListener — 监听用户动作",
+          "prerequisites": ["第4章第1节"],
+          "zpd_note": "前面代码都是「自动运行」，本节引入「等待用户操作再执行」。ZPD 跨越：从被动代码到事件驱动编程——这是现代 JS 的核心模式。",
+          "content": "addEventListener(事件名, 回调函数) 让元素在特定事件发生时执行代码。\n\n【完整示例 — 各种常用事件】\n// 1. 点击事件（按钮）\nconst startBtn = document.getElementById('btn-start');\nstartBtn.addEventListener('click', function() {\n  console.log('开始按钮被点击了！');\n});\n\n// 2. 键盘事件（游戏核心）\ndocument.addEventListener('keydown', function(event) {\n  console.log('按下了:', event.key);         // 字符：'a' 'A' 'ArrowUp'\n  console.log('键码:', event.keyCode);       // 数字：65(A)\n  console.log('是否大写锁定:', event.getModifierState('CapsLock'));\n});\n\n// 3. 游戏场景：只响应字母键\ndocument.addEventListener('keydown', function(event) {\n  const key = event.key.toLowerCase();        // 统一转小写\n  if (key.length === 1 && key >= 'a' && key <= 'z') {\n    console.log('输入字母:', key.toUpperCase());\n    // 这里调用消除逻辑\n  }\n});\n\n// 移除事件监听（需要保存函数引用）\nconst handler = function() { console.log('click'); };\nstartBtn.addEventListener('click', handler);\nstartBtn.removeEventListener('click', handler); // 移除",
+          "keypoints": [
+            "addEventListener(事件名, 回调) 绑定事件；常用事件：click / keydown / keyup",
+            "event.key 返回按键字符（'a' 'Enter' 'ArrowUp'）；event.keyCode 返回数字键码",
+            "document.addEventListener 监听全局键盘事件（不需要聚焦某个元素）",
+            "event.key.toLowerCase() 统一转小写，避免大小写锁定导致匹配失败"
+          ],
+          "scaffold_recall": "【激活先知】电梯按钮：你按下某层（事件），电梯响应（回调函数）。addEventListener 就是「登记按钮功能」：当某事件发生，执行对应函数。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\n// 监听全局键盘按下事件\ndocument.___('___', function(___) {\n  const key = ___.key.toLowerCase();\n\n  // 只处理单个字母键（a-z）\n  if (key.length === ___ && key >= '___' && key <= '___') {\n    console.log('玩家按下:', key.toUpperCase());\n    // TODO: 调用消除逻辑\n  }\n\n  // 空格键：暂停/继续\n  if (___.key === '___') {\n    console.log('空格：暂停/继续');\n  }\n});",
+          "exercises": [
+            "独立挑战：写事件监听代码，实现：按字母键打印该字母；按 Escape 打印「暂停」；按 Enter 打印「确认」",
+            "测试：打开浏览器，按各种键，观察控制台输出，理解 event.key 的值"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "按键匹配消除 — 键盘事件 + DOM 操作",
+          "prerequisites": ["第4章第3节", "第6章第1节"],
+          "zpd_note": "能监听按键，能创建/删除方块，本节将两者结合实现「按键消除」。ZPD 跨越：这是键盘游戏最核心的交互逻辑，完成后游戏有了真正的「可玩性」。",
+          "content": "键盘事件触发后，遍历所有方块，找到匹配的字母，移除该方块并加分。\n\n【完整示例 — 核心消除逻辑】\nconst gameArea = document.getElementById('game-area');\nlet score = 0;\nconst blocks = []; // 存储所有方块元素\n\n// 创建测试方块\nfunction createBlock(letter, x) {\n  const block = document.createElement('div');\n  block.textContent     = letter;\n  block.dataset.letter  = letter.toLowerCase();\n  block.style.cssText   = `position:absolute;left:${x}px;top:20px;\n    width:44px;height:44px;background:#e94560;color:white;\n    font-size:22px;line-height:44px;text-align:center;border-radius:4px;`;\n  gameArea.appendChild(block);\n  blocks.push(block);\n  return block;\n}\n\ncreateBlock('A', 50);\ncreateBlock('B', 150);\ncreateBlock('C', 250);\n\n// 键盘消除逻辑\ndocument.addEventListener('keydown', function(event) {\n  const key = event.key.toLowerCase();\n  if (key.length !== 1 || key < 'a' || key > 'z') return; // 过滤非字母\n\n  // 遍历所有方块，找第一个匹配的\n  for (let i = 0; i < blocks.length; i++) {\n    if (blocks[i].dataset.letter === key) {\n      gameArea.removeChild(blocks[i]); // 从页面移除\n      blocks.splice(i, 1);             // 从数组移除\n      score += 10;\n      document.getElementById('score').textContent = '积分: ' + score;\n      console.log('消除成功！积分:', score);\n      break; // 每次只消除一个\n    }\n  }\n});",
+          "keypoints": [
+            "blocks 数组同时维护内存引用和 DOM 元素，splice(i,1) 同步从数组删除",
+            "el.dataset.letter 存储方块字母（小写），与 event.key.toLowerCase() 对比",
+            "break 确保每次按键只消除一个方块（即使有多个相同字母）",
+            "gameArea.removeChild(block) 必须在 blocks.splice 之前或使用正确的引用"
+          ],
+          "scaffold_recall": "【激活先知】你已经会：①监听按键（第6章第1节）②从页面移除元素（第4章第3节）③数组遍历（第7章预告）。现在把①②结合起来：按键→找方块→移除→加分。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\ndocument.addEventListener('keydown', function(event) {\n  const key = event.key.___();  // 转小写\n  if (key.length !== 1) ___;    // 非字母直接返回\n\n  for (let i = 0; i < blocks.length; ___) {\n    if (blocks[i].dataset.___ === ___) {\n      gameArea.removeChild(blocks[___]);\n      blocks.___(i, 1);         // 从数组中删除\n      score += ___;\n      ___;\n      break;\n    }\n  }\n});",
+          "exercises": [
+            "独立挑战：实现完整的按键消除功能（不看参考）：创建5个随机字母方块，按对应键消除，更新积分显示",
+            "进阶：消除时添加视觉反馈——方块变绿色，0.3秒后再移除（提示：setTimeout）"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "title": "数组与多元素管理 — 规模化方块",
+      "zpd_overview": "学习者已知：创建/删除单个方块 + 键盘消除。本章引入数组和循环，实现动态管理多个方块，是键盘游戏「有源源不断字母下落」的技术基础。",
+      "sections": [
+        {
+          "section": 1,
+          "title": "数组基础 — 存储和管理多个方块",
+          "prerequisites": ["第3章第3节"],
+          "zpd_note": "之前用单个变量存一个方块。ZPD 跨越：用数组存储「任意数量」的方块，是管理游戏中动态元素的必备工具。",
+          "content": "数组是有序的元素集合，支持动态增删，是游戏元素管理的核心数据结构。\n\n【完整示例 — 数组操作与游戏元素管理】\n// 创建和访问\nlet blocks = [];              // 空数组\nlet letters = ['A', 'B', 'C'];\nconsole.log(letters[0]);      // 'A'（索引从0开始）\nconsole.log(letters.length);  // 3\n\n// 添加元素\nblocks.push({ letter: 'A', x: 50,  y: 0 });\nblocks.push({ letter: 'B', x: 150, y: 0 });\nblocks.push({ letter: 'C', x: 250, y: 0 });\nconsole.log(blocks.length);   // 3\n\n// 遍历数组\nfor (let i = 0; i < blocks.length; i++) {\n  console.log('方块', i, ':', blocks[i].letter, '位置:', blocks[i].x);\n}\n\n// 现代写法（forEach）\nblocks.forEach(function(block, index) {\n  console.log(index, block.letter);\n});\n\n// 删除元素（按索引）\nblocks.splice(1, 1);          // 从索引1删除1个元素（删除B）\nconsole.log(blocks.length);   // 2\n\n// 随机访问\nlet randomIndex = Math.floor(Math.random() * blocks.length);\nconsole.log('随机方块:', blocks[randomIndex].letter);",
+          "keypoints": [
+            "arr.push(item) 末尾添加；arr.splice(i,1) 删除索引i的元素",
+            "arr[i] 访问索引i的元素（从0开始）；arr.length 获取长度",
+            "for 循环遍历：for (let i = 0; i < arr.length; i++) 是最灵活的写法",
+            "游戏中方块数组：每个元素可以是 {letter, x, y, element}（数据+DOM引用）"
+          ],
+          "scaffold_recall": "【激活先知】数组就像「停车场」：有编号的车位（索引），可以停进去（push）、开走（splice），知道有几辆车（length）。游戏中所有字母方块都停在这个「停车场」里。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\nlet blocks = ___;\n\n// 添加3个方块\nblocks.___({ letter: 'X', y: 0, x: 100 });\nblocks.___({ letter: 'Y', y: 0, x: 200 });\nblocks.___({ letter: 'Z', y: 0, x: 300 });\n\n// 遍历并打印\nfor (let i = 0; i < blocks.___; i++) {\n  console.log(blocks[___].letter, 'at x:', blocks[___].x);\n}\n\n// 删除第2个（Y）\nblocks.___(___, 1);\nconsole.log('剩余方块数:', blocks.length); // 期望: 2",
+          "exercises": [
+            "独立挑战：创建一个包含10个随机字母的方块数组，遍历打印每个字母，然后删除字母 'E'（如果存在）",
+            "思考题：为什么用 splice(i, 1) 删除后要 break？如果不 break，继续遍历会有什么问题？"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "批量创建与管理 — 循环 + DOM + 数组",
+          "prerequisites": ["第4章第3节", "第7章第1节"],
+          "zpd_note": "会用数组，也会创建单个 DOM 元素。ZPD 跨越：用循环批量创建多个 DOM 元素，并用数组统一管理——这是游戏「波次」机制的技术基础。",
+          "content": "用 for 循环批量创建方块，存入数组，主循环统一更新所有方块位置。\n\n【完整示例 — 批量创建与更新】\nconst gameArea = document.getElementById('game-area');\nconst GAME_W = 600, GAME_H = 400, BLOCK_SIZE = 44;\nconst blocks = [];    // { letter, el, x, y, speed }\n\n// 生成随机字母（A-Z）\nfunction randomLetter() {\n  return String.fromCharCode(65 + Math.floor(Math.random() * 26));\n}\n\n// 创建一个方块并加入数组\nfunction spawnBlock() {\n  const letter = randomLetter();\n  const x      = Math.floor(Math.random() * (GAME_W - BLOCK_SIZE));\n  const speed  = 1 + Math.random() * 2;  // 随机速度 1~3\n\n  const el = document.createElement('div');\n  el.textContent     = letter;\n  el.dataset.letter  = letter.toLowerCase();\n  el.style.cssText   = `position:absolute;left:${x}px;top:0;\n    width:${BLOCK_SIZE}px;height:${BLOCK_SIZE}px;\n    background:#e94560;color:white;font-size:22px;\n    line-height:${BLOCK_SIZE}px;text-align:center;border-radius:4px;`;\n  gameArea.appendChild(el);\n\n  blocks.push({ letter: letter.toLowerCase(), el, x, y: 0, speed });\n}\n\n// 主循环：更新所有方块位置\nfunction gameTick() {\n  // 倒序遍历（删除元素时不影响索引）\n  for (let i = blocks.length - 1; i >= 0; i--) {\n    const block = blocks[i];\n    block.y += block.speed;\n    block.el.style.top = block.y + 'px';\n\n    // 触底：移除\n    if (block.y + BLOCK_SIZE >= GAME_H) {\n      gameArea.removeChild(block.el);\n      blocks.splice(i, 1);\n      console.log('触底！失分');\n    }\n  }\n}\n\nspawnBlock(); spawnBlock(); spawnBlock(); // 初始生成3个\nsetInterval(gameTick, 33);\nsetInterval(spawnBlock, 2000); // 每2秒生成新方块",
+          "keypoints": [
+            "倒序遍历（i = arr.length-1; i >= 0; i--）在循环中删除元素时不会跳过元素",
+            "block 对象同时存储数据（letter/x/y/speed）和 DOM 引用（el），便于统一操作",
+            "spawnBlock 函数封装方块创建，可以在任何时机调用（初始化/定时生成）",
+            "String.fromCharCode(65 + n) 生成随机大写字母（0→A, 25→Z）"
+          ],
+          "scaffold_recall": "【激活先知】回顾：你会创建一个方块、你会用循环、你会数组。现在只是把三个技能合在一起：循环创建 → 存入数组 → 循环更新。",
+          "scaffold_guided": "【引导练习 — 填写 ___ 处】\nfunction gameTick() {\n  // 倒序遍历（删除安全）\n  for (let i = blocks.___ - 1; i >= ___; i___) {\n    const b = blocks[i];\n    b.y += b.speed;              // 更新数据\n    b.el.style.top = b.y + 'px'; // 更新DOM\n\n    if (b.y + BLOCK_SIZE >= GAME_H) { // 触底\n      gameArea.removeChild(b.el);\n      blocks.___(i, 1);\n    }\n  }\n}",
+          "exercises": [
+            "独立挑战：实现完整的多方块下落系统（不参考）：5个随机方块同时下落，触底移除，每3秒生成新方块",
+            "进阶：让每个方块有随机颜色（提示：颜色数组 ['#e94560','#4ecdc4','#f8b500']，随机取一个）"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "title": "完整键盘游戏 — 综合集成",
+      "zpd_overview": "学习者已知：所有前置技术。本章是综合检验，将所有模块整合成一个真实可玩的键盘消字游戏。按知识空间理论，这是所有前驱知识的「综合知识态」。",
+      "sections": [
+        {
+          "section": 1,
+          "title": "游戏状态机与积分系统",
+          "prerequisites": ["第5章第3节", "第7章第2节"],
+          "zpd_note": "前面实现了各个独立模块，本节设计「游戏大脑」，统一管理状态转换和积分逻辑。",
+          "content": "将 gameState 对象、积分计算、等级提升整合为完整的游戏状态系统。\n\n【完整示例】\nconst CONFIG = {\n  areaW: 600, areaH: 400, blockSize: 44,\n  baseSpeed: 1.5,        // 初始方块速度\n  spawnInterval: 2000,   // 初始生成间隔(ms)\n  levelUpScore: 50,      // 每50分升一级\n  maxLevel: 5,\n};\n\nconst gameState = {\n  running: false, paused: false,\n  score: 0, level: 1,\n  lives: 3,\n  mainTimer: null, spawnTimer: null,\n  blocks: [],\n};\n\nfunction addScore(points) {\n  gameState.score += points;\n  const newLevel = Math.min(\n    Math.floor(gameState.score / CONFIG.levelUpScore) + 1,\n    CONFIG.maxLevel\n  );\n  if (newLevel > gameState.level) {\n    gameState.level = newLevel;\n    onLevelUp();\n  }\n  renderHUD();\n}\n\nfunction loseLife() {\n  gameState.lives -= 1;\n  renderHUD();\n  if (gameState.lives <= 0) endGame('failed');\n}\n\nfunction renderHUD() {\n  document.getElementById('score').textContent = gameState.score;\n  document.getElementById('level').textContent = gameState.level;\n  document.getElementById('lives').textContent = '❤'.repeat(gameState.lives);\n}\n\nfunction onLevelUp() {\n  console.log('升级！等级', gameState.level);\n  // 清除旧定时器，用更快的速度重新开始\n  clearInterval(gameState.spawnTimer);\n  const interval = Math.max(500, CONFIG.spawnInterval - gameState.level * 300);\n  gameState.spawnTimer = setInterval(spawnBlock, interval);\n}",
+          "keypoints": [
+            "CONFIG 常量对象存储游戏参数，便于调整难度",
+            "Math.min 防止等级超过最大值；Math.floor 将积分换算为等级",
+            "等级提升时重置生成定时器（更短间隔），实现难度递增",
+            "loseLife 和 addScore 都调用 renderHUD 更新显示，保持 DRY 原则"
+          ],
+          "scaffold_recall": "【激活先知】把第3章的游戏变量、第5章的状态机、第6章的积分逻辑合并到一个对象里。每个函数只做一件事，通过修改 gameState 来协调。",
+          "scaffold_guided": "【引导练习】在上面的 addScore 函数中，添加：积分每增加100时，在控制台打印「里程碑！」；同时让当前所有方块短暂变成金色（0.5秒后恢复）",
+          "exercises": [
+            "独立挑战：实现完整的 gameState + 积分/等级/生命系统，不参考示例",
+            "调试：设 levelUpScore = 10，快速测试等级提升逻辑是否正确"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "完整游戏代码 — 整合所有模块",
+          "prerequisites": ["第8章第1节", "第6章第2节", "第7章第2节"],
+          "zpd_note": "所有知识点的最终综合。这是「知识空间」的顶点：学习者能独立理解、修改并扩展整个游戏。",
+          "content": "以下是键盘消字游戏的完整可运行代码，涵盖本课程所有知识点。\n\n【完整游戏 — 复制到 .html 文件直接运行】\n<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\"><title>键盘消字游戏</title>\n<style>\nbody { margin:0; background:#0d0d1a; font-family:monospace; overflow:hidden; }\n#hud { position:fixed; top:0; left:0; width:100%; background:#1a1a2e; color:#f8b500;\n       padding:8px 16px; display:flex; gap:24px; align-items:center;\n       border-bottom:2px solid #333; z-index:10; }\n#hud button { background:#f8b500; color:#0d0d1a; border:none; padding:4px 12px;\n              cursor:pointer; font-size:14px; border-radius:3px; }\n#game-area  { position:relative; width:600px; height:400px; background:#111122;\n              border:2px solid #333; margin:56px auto 0; }\n#overlay    { position:absolute; inset:0; background:rgba(0,0,0,.8);\n              display:flex; flex-direction:column; align-items:center;\n              justify-content:center; color:#f8b500; font-size:28px; }\n#overlay button { margin-top:16px; font-size:16px; padding:8px 24px;\n                  background:#f8b500; color:#0d0d1a; border:none; cursor:pointer; border-radius:4px; }\n.block { position:absolute; width:44px; height:44px; color:white; font-size:22px;\n         font-weight:bold; line-height:44px; text-align:center; border-radius:4px;\n         transition:background .1s; }\n</style>\n</head>\n<body>\n<div id=\"hud\">\n  <button id=\"btn-start\">▶ 开始</button>\n  <button id=\"btn-pause\">⏸ 暂停</button>\n  <span>积分: <strong id=\"score\">0</strong></span>\n  <span>等级: <strong id=\"level\">1</strong></span>\n  <span id=\"lives\">❤❤❤</span>\n</div>\n<div id=\"game-area\">\n  <div id=\"overlay\"><div>键盘消字游戏</div><button id=\"btn-overlay-start\">开始游戏</button></div>\n</div>\n<script>\nconst CFG = { W:600, H:400, BS:44, speed:1.5, spawnMs:1800, lvUp:50, maxLv:5 };\nconst GS  = { on:false, pause:false, score:0, lv:1, lives:3, mt:null, st:null, blocks:[] };\n\nconst area    = document.getElementById('game-area');\nconst overlay = document.getElementById('overlay');\n\nfunction randLetter() { return String.fromCharCode(65 + Math.floor(Math.random()*26)); }\nfunction randColor()  { return ['#e94560','#4ecdc4','#45b7d1','#96ceb4','#dda0dd'][Math.floor(Math.random()*5)]; }\n\nfunction spawnBlock() {\n  if (!GS.on || GS.pause) return;\n  const letter = randLetter();\n  const x      = Math.floor(Math.random() * (CFG.W - CFG.BS));\n  const el     = document.createElement('div');\n  el.className       = 'block';\n  el.textContent     = letter;\n  el.dataset.letter  = letter.toLowerCase();\n  el.style.left      = x + 'px';\n  el.style.top       = '0px';\n  el.style.background = randColor();\n  area.appendChild(el);\n  GS.blocks.push({ letter: letter.toLowerCase(), el, y: 0, speed: CFG.speed + GS.lv * 0.3 });\n}\n\nfunction gameTick() {\n  if (GS.pause) return;\n  for (let i = GS.blocks.length - 1; i >= 0; i--) {\n    const b = GS.blocks[i];\n    b.y += b.speed;\n    b.el.style.top = b.y + 'px';\n    if (b.y + CFG.BS >= CFG.H) {\n      area.removeChild(b.el);\n      GS.blocks.splice(i, 1);\n      loseLife();\n    }\n  }\n}\n\nfunction addScore(n) {\n  GS.score += n;\n  const newLv = Math.min(Math.floor(GS.score / CFG.lvUp) + 1, CFG.maxLv);\n  if (newLv > GS.lv) { GS.lv = newLv; resetSpawn(); }\n  renderHUD();\n}\n\nfunction loseLife() {\n  GS.lives -= 1; renderHUD();\n  if (GS.lives <= 0) endGame('failed');\n}\n\nfunction renderHUD() {\n  document.getElementById('score').textContent = GS.score;\n  document.getElementById('level').textContent = GS.lv;\n  document.getElementById('lives').textContent = '❤'.repeat(Math.max(0, GS.lives));\n}\n\nfunction resetSpawn() {\n  clearInterval(GS.st);\n  GS.st = setInterval(spawnBlock, Math.max(600, CFG.spawnMs - GS.lv * 250));\n}\n\nfunction startGame() {\n  GS.on=true; GS.pause=false; GS.score=0; GS.lv=1; GS.lives=3;\n  GS.blocks.forEach(b => area.removeChild(b.el)); GS.blocks.length=0;\n  overlay.style.display = 'none';\n  renderHUD();\n  GS.mt = setInterval(gameTick, 33);\n  resetSpawn();\n  spawnBlock(); spawnBlock();\n}\n\nfunction togglePause() {\n  if (!GS.on) return;\n  GS.pause = !GS.pause;\n  document.getElementById('btn-pause').textContent = GS.pause ? '▶ 继续' : '⏸ 暂停';\n}\n\nfunction endGame(reason) {\n  clearInterval(GS.mt); clearInterval(GS.st); GS.on = false;\n  overlay.innerHTML = `<div>${reason==='failed'?'游戏结束':'恭喜通关'}</div>\n    <div style=\"font-size:18px;margin-top:8px\">最终积分: ${GS.score}</div>\n    <button onclick=\"startGame()\">再玩一次</button>`;\n  overlay.style.display = 'flex';\n}\n\ndocument.addEventListener('keydown', function(e) {\n  const key = e.key.toLowerCase();\n  if (key === ' ') { e.preventDefault(); togglePause(); return; }\n  if (!GS.on || GS.pause) return;\n  if (key.length !== 1 || key < 'a' || key > 'z') return;\n  for (let i = GS.blocks.length - 1; i >= 0; i--) {\n    if (GS.blocks[i].letter === key) {\n      const el = GS.blocks[i].el;\n      el.style.background = '#2ecc71';\n      setTimeout(() => { if (el.parentNode) area.removeChild(el); }, 150);\n      GS.blocks.splice(i, 1);\n      addScore(10);\n      break;\n    }\n  }\n});\n\ndocument.getElementById('btn-start').addEventListener('click', startGame);\ndocument.getElementById('btn-pause').addEventListener('click', togglePause);\ndocument.getElementById('btn-overlay-start').addEventListener('click', startGame);\n</script>\n</body>\n</html>",
+          "keypoints": [
+            "inset:0 是 top:0;right:0;bottom:0;left:0 的简写，用于全覆盖遮罩层",
+            "消除时先变绿色 + 150ms 后再 removeChild，提供视觉反馈（脚手架：先示范再让学生实现）",
+            "GS.blocks.length = 0 清空数组但保留引用（比 GS.blocks = [] 更安全）",
+            "空格键暂停：e.preventDefault() 防止页面滚动"
+          ],
+          "scaffold_recall": "【激活先知】这段完整代码包含你在第1-7章学到的所有知识。对照各章内容，找到对应的代码片段，确认自己理解每一行的作用。",
+          "scaffold_guided": "【深度阅读练习】在完整代码中找到并解释：\n1. 知识空间检验：spawnBlock 依赖哪些前置函数？\n2. 脚手架体现：哪里体现了「消除视觉反馈」？修改150为500，效果如何？\n3. ZPD 挑战：找到速度计算公式，解释为什么等级越高方块越快？",
+          "exercises": [
+            "完整挑战（撤除所有脚手架）：关闭参考，从零重写键盘消字游戏，要求：多方块下落 + 按键消除 + 积分 + 3条命 + 游戏结束提示",
+            "扩展挑战1：添加「连击系统」——连续1秒内消除3个或以上，积分翻倍",
+            "扩展挑战2：添加「炸弹道具」——每隔一段时间出现「*」方块，按空格激活，清除当前所有方块",
+            "反思题：对照本课程的「知识空间依赖图」，你现在能独立实现哪些节点？还有哪些地方需要回顾？"
+          ]
+        }
+      ]
+    }
+  ]
+}

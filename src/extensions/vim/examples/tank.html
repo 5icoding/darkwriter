@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html;charset=GBK">
+	<title></title>
+	<script type="text/javascript">
+		function evenWindow (){
+			App();
+		}
+		function App (){
+			var context = document.getElementById("myCanvas").getContext("2d");
+			//目标圆中心
+			var targetX =Math.random()*500;//随机产生位置X
+			var targetY =Math.random()*100;//随机产生位置Y
+			var targetState =true; //目标状态
+			var targetNum = 0;
+			var targetDX = 3;
+			
+			var targetList = new Array();
+			//初始化目标数量
+			for(var i=0;i<5;i++){
+				targetList.push([Math.random()*500,Math.random()*100]);
+			};
+			
+			//大炮
+			var cannonX =500;
+			var cannonY =450;
+			
+			//炮弹中心
+			var ballListX = new Array();
+			var ballListY = new Array();
+			
+			//炮弹移动
+			var balldy=15;
+			//键盘状态
+			var keyPressList = new Array();
+			
+			function drawScreen(){
+				if (keyPressList[38]==true){//上
+					cannonY -= 4;
+				}
+				if (keyPressList[39]==true){//右
+					cannonX+=4;
+				}
+				if (keyPressList[37]==true){//左
+					cannonX-=4;
+				}
+				if(keyPressList[40]==true){//下
+					cannonY += 4;
+				}
+				if (keyPressList[83]==true){//S键
+					ballListX.push(cannonX);
+					ballListY.push(cannonY);
+				}
+
+				context.clearRect(0,0,1000,500);
+				context.save();
+				context.beginPath();
+				
+				//绘制目标  - 判断目标
+				for(var i=0;i<targetList.length;i++){
+					//判断目标碰到边界消除 -- 生产
+					if(targetList[i][1] >= 500 || targetList[i][0] >= 1000){
+						targetList.splice(i,1);
+						targetList.push([Math.random()*500,Math.random()*100]);
+					};
+				
+					//绘画目标
+					var targetTmp = targetList[i];
+					context.beginPath();
+					context.arc(targetTmp[0],targetTmp[1],30,0,Math.PI*2,true);
+					context.closePath();
+					context.stroke();
+					//改变坐标
+					targetTmp[0] += Math.random()*10;
+					targetTmp[1] += Math.random()*10;
+					
+				};
+				
+				
+				//判断目标
+				/*if(targetState){
+					context.arc(targetX,targetY,30,0,Math.PI*2,true);
+					context.stroke();
+					targetX += 3;
+					targetY += 3;
+				}*/
+				//改变目标状态
+				/*if(targetState==false){
+					targetNum++;
+					if(targetNum==20){
+						targetState =true;
+						targetNum = 0;
+					}
+				}*/
+				
+				//炮弹
+					for(var i=0;i<ballListX.length;i++){
+						
+						context.beginPath();
+						context.arc(ballListX[i],ballListY[i],10,0,Math.PI*2,true);
+						context.closePath();
+						context.stroke();
+						ballListY[i] = ballListY[i]-balldy;
+						
+						//判断击中目标
+						for(var k=0;k<targetList.length;k++){
+							var targetTmp = targetList[k];
+							if(ballListY[i] <= targetTmp[1] && targetTmp[0]-30 <= ballListX[i] && ballListX[i] <= targetTmp[0]+30){
+								ballListX.splice(i,1); //目标
+								ballListY.splice(i,1); 
+								targetList.splice(k,1); // 子弹
+								targetList.push([Math.random()*500,Math.random()*100]);
+							};
+						};
+						
+						
+						//击中目标，改变绘制大炮状态	
+						/*if(ballListY[i] <= targetY && targetX-30 <= ballListX[i] && ballListX[i] <= targetX+30){
+							targetState=false;
+							ballListX.splice(i,1);
+							ballListY.splice(i,1);
+							
+							targetX = Math.random()*500;
+							targetY = Math.random()*100;
+						}*/
+						
+					};
+					context.closePath();		
+				//大炮
+				context.rect(cannonX,cannonY,20,50);
+				context.rect(cannonX-30,cannonY+30,80,30);
+				context.closePath();
+				context.stroke();
+			}
+			setInterval(drawScreen,1000/30);
+			
+			//键盘
+			document.onkeydown = function(e){
+				e = e?e:window.event;
+				console.log(e.keyCode + "down");
+				keyPressList[e.keyCode] = true;
+				//alert(e.keyCode);
+			}
+			document.onkeyup = function(e){
+			//document.body.onkeyup = function(e){
+				e = e?e:window.event;
+				console.log(e.keyCode + "up");
+				keyPressList[e.keyCode] = false;
+			};
+		}
+	</script>
+</head>
+<body onload="evenWindow()">
+	<canvas id="myCanvas" style=" background-color:#FFCC00;border:1px solid #999" width="1000" height="500">浏览器不支持</canvas>
+</body>
+</html>

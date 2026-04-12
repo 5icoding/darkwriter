@@ -1,0 +1,47 @@
+{
+  "booktitle": "Python 编程入门",
+  "author": "示例",
+  "description": "面向零基础学习者的 Python 入门教程",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "认识 Python",
+      "sections": [
+        {
+          "section": 1,
+          "title": "Python 是什么",
+          "content": "Python 是一种高级、通用的编程语言，由 Guido van Rossum 于 1991 年创建。\n\nPython 的设计哲学强调代码的可读性，语法简洁清晰，让初学者能够用更少的代码表达想法。\n\n目前 Python 广泛用于：Web 开发、数据分析、人工智能、自动化脚本等领域。",
+          "keypoints": ["解释型语言，无需编译", "缩进代表代码块", "动态类型"],
+          "exercises": ["搜索「Python 之禅」并阅读", "说出 3 个使用 Python 的知名产品"]
+        },
+        {
+          "section": 2,
+          "title": "安装与运行",
+          "content": "访问 https://python.org 下载适合你系统的安装包。\n\n安装完成后，打开终端输入：\n  python --version\n\n看到版本号说明安装成功。\n\n运行第一个程序：\n  python -c \"print('Hello, World!')\"",
+          "keypoints": ["安装后将 Python 加入 PATH", "推荐安装 3.10 以上版本"],
+          "exercises": ["安装 Python 并验证版本", "在终端运行 Hello World"]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "变量与数据类型",
+      "sections": [
+        {
+          "section": 1,
+          "title": "变量的定义",
+          "content": "Python 中不需要声明类型，直接赋值即可创建变量：\n\n  name = \"Alice\"\n  age = 18\n  score = 95.5\n  passed = True\n\n变量名规则：字母或下划线开头，区分大小写，不能用关键字。",
+          "keypoints": ["赋值即创建", "类型由值决定", "命名用蛇形命名法 snake_case"],
+          "exercises": ["创建变量存储你的姓名、年龄、身高", "用 type() 函数查看变量类型"]
+        },
+        {
+          "section": 2,
+          "title": "字符串操作",
+          "content": "字符串用单引号或双引号包裹：\n\n  s = \"Hello\"\n  s2 = 'World'\n\n常用操作：\n  len(s)          # 长度\n  s.upper()       # 转大写\n  s + \" \" + s2   # 拼接\n  f\"我叫{name}\"  # f-string 格式化",
+          "keypoints": ["f-string 是最推荐的格式化方式", "字符串是不可变对象"],
+          "exercises": ["用 f-string 输出自我介绍", "统计一段文字中空格的数量"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "version": "1.0.0",
+  "currentBook": "game-js-basics",
+  "currentChapter": 2,
+  "currentSection": 2,
+  "lastStudied": "2026-04-11T13:41:55.870Z",
+  "books": [
+    {
+      "name": "python-basics",
+      "chapters": [
+        {
+          "name": "chapter-1",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T09:45:23.426Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-advanced",
+      "chapters": [
+        {
+          "name": "chapter-1",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T09:45:23.426Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "game-js-basics2",
+      "chapters": [
+        {
+          "name": "chapter-1",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:38:49.887Z"
+            },
+            {
+              "name": "section-2",
+              "lastStudied": "2026-04-11T13:39:04.818Z"
+            },
+            {
+              "name": "section-3",
+              "lastStudied": "2026-04-11T13:39:19.187Z"
+            }
+          ]
+        },
+        {
+          "name": "chapter-2",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:39:33.841Z"
+            },
+            {
+              "name": "section-2",
+              "lastStudied": "2026-04-11T13:40:08.815Z"
+            },
+            {
+              "name": "section-3",
+              "lastStudied": "2026-04-11T13:40:22.030Z"
+            }
+          ]
+        },
+        {
+          "name": "chapter-3",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:40:29.263Z"
+            },
+            {
+              "name": "section-2",
+              "lastStudied": "2026-04-11T13:40:32.206Z"
+            },
+            {
+              "name": "section-3",
+              "lastStudied": "2026-04-11T13:40:36.831Z"
+            }
+          ]
+        },
+        {
+          "name": "chapter-4",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:40:38.398Z"
+            },
+            {
+              "name": "section-2",
+              "lastStudied": "2026-04-11T13:40:39.691Z"
+            },
+            {
+              "name": "section-3",
+              "lastStudied": "2026-04-11T13:40:40.754Z"
+            }
+          ]
+        },
+        {
+          "name": "chapter-5",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:40:41.866Z"
+            },
+            {
+              "name": "section-2",
+              "lastStudied": "2026-04-11T13:40:43.007Z"
+            },
+            {
+              "name": "section-3",
+              "lastStudied": "2026-04-11T13:40:44.098Z"
+            }
+          ]
+        },
+        {
+          "name": "chapter-6",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:40:45.354Z"
+            },
+            {
+              "name": "section-2",
+              "lastStudied": "2026-04-11T13:40:46.379Z"
+            }
+          ]
+        },
+        {
+          "name": "chapter-7",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:40:47.357Z"
+            },
+            {
+              "name": "section-2",
+              "lastStudied": "2026-04-11T13:40:48.243Z"
+            }
+          ]
+        },
+        {
+          "name": "chapter-8",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:40:49.151Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "game-js-basics",
+      "chapters": [
+        {
+          "name": "chapter-1",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:41:24.759Z"
+            },
+            {
+              "name": "section-2",
+              "lastStudied": "2026-04-11T13:41:27.431Z"
+            },
+            {
+              "name": "section-3",
+              "lastStudied": "2026-04-11T13:41:31.643Z"
+            },
+            {
+              "name": "section-undefined",
+              "lastStudied": "2026-04-11T13:41:40.363Z"
+            }
+          ]
+        },
+        {
+          "name": "chapter-2",
+          "sections": [
+            {
+              "name": "section-1",
+              "lastStudied": "2026-04-11T13:41:55.870Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

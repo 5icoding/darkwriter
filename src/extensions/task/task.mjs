@@ -1,68 +1,129 @@
 /**
  * task.mjs — 任务管理插件（本地 SQLite）
  *
- * 通过 register(ctx) 工厂函数创建并返回：
- *   - commands   命令定义对象
- *   - onStart    启动钩子（加载任务数）
- *   - agentTools AI agent 可调用的 todo 工具
+ * 核心概念：今日任务清单
+ *   - todos 表新增 date 字段，区分今日任务与历史任务
+ *   - onStart 显示今日清单 + 完成进度
+ *   - /task plan  一键生成今日标准学习清单
+ *   - /task today 查看今日任务
+ *   - /task list  查看全部任务
+ *   - /task add   新增任务（归属今日）
+ *   - /task finish 完成任务
+ *   - /task remove 删除任务
  *
  * 依赖通过 ctx 注入：
- *   ctx.db   better-sqlite3 实例（core/db.mjs 初始化）
- *   ctx.rl   readline.Interface（pickTask 交互使用）
+ *   ctx.db   better-sqlite3 实例
+ *   ctx.rl   readline.Interface
  */
 
 import chalk from "chalk";
 
+// ── 今日日期（YYYY-MM-DD）─────────────────────────────────────────────────────
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function register({ db, rl }) {
 
-  // ── TodoManager（SQLite 直接操作） ─────────────────────────────────────────
+  // ── 数据库迁移：补 date 字段（已有列时静默跳过）────────────────────────────
+  try { db.prepare("ALTER TABLE todos ADD COLUMN date TEXT").run(); } catch {}
+
+  // ── TodoManager ───────────────────────────────────────────────────────────
   class TodoManager {
     items = [];
 
-    load() {
-      this.items = db.prepare("SELECT id, text, status FROM todos ORDER BY id").all()
-        .map((r) => ({ id: String(r.id), text: r.text, status: r.status }));
+    load(dateFilter = null) {
+      const sql = dateFilter
+        ? "SELECT id, text, status, date FROM todos WHERE date = ? ORDER BY id"
+        : "SELECT id, text, status, date FROM todos ORDER BY id";
+      const rows = dateFilter
+        ? db.prepare(sql).all(dateFilter)
+        : db.prepare(sql).all();
+      this.items = rows.map((r) => ({
+        id:     String(r.id),
+        text:   r.text,
+        status: r.status,
+        date:   r.date ?? "",
+      }));
     }
 
+    loadAll()   { this.load(null); }
+    loadToday() { this.load(today()); }
+
+    // 渲染任务列表
+    render(label = "任务列表") {
+      if (this.items.length === 0) return chalk.gray("  （暂无任务）");
+
+      const marker = {
+        pending:   chalk.yellow("[ ]"),
+        completed: chalk.green("[✓]"),
+        removed:   chalk.gray("[✗]"),
+      };
+
+      const pending   = this.items.filter((t) => t.status === "pending");
+      const completed = this.items.filter((t) => t.status === "completed");
+      const removed   = this.items.filter((t) => t.status === "removed");
+
+      const lines = [];
+
+      if (pending.length)
+        pending.forEach((t) =>
+          lines.push(`  ${marker.pending} ${chalk.white(t.text)}  ${chalk.gray("#" + t.id)}`)
+        );
+
+      if (completed.length)
+        completed.forEach((t) =>
+          lines.push(`  ${marker.completed} ${chalk.gray(t.text)}  ${chalk.gray("#" + t.id)}`)
+        );
+
+      if (removed.length)
+        removed.forEach((t) =>
+          lines.push(`  ${marker.removed} ${chalk.gray(t.text)}  ${chalk.gray("#" + t.id)}`)
+        );
+
+      // 进度条
+      const total = this.items.length;
+      const done  = completed.length;
+      const pct   = total === 0 ? 0 : Math.round((done / total) * 20);
+      const bar   = chalk.green("█".repeat(pct)) + chalk.gray("░".repeat(20 - pct));
+      const ratio = `${done}/${total}`;
+      const color = done === total ? chalk.green : done >= total / 2 ? chalk.yellow : chalk.red;
+
+      lines.push("");
+      lines.push(`  ${bar}  ${color(ratio + " 完成")}`);
+
+      return lines.join("\n");
+    }
+
+    // agent 用：全量更新
     async update(items) {
       if (items.length > 20) throw new Error("Max 20 todos allowed");
-      const inProgress = items.filter((i) => String(i.status ?? "pending") === "removed");
-      if (inProgress.length > 1) throw new Error("Only one task can be removed at a time");
-
-      // 全量替换：清空后重新插入
-      const insert = db.prepare("INSERT INTO todos (text, status) VALUES (?, ?)");
+      const insert = db.prepare("INSERT INTO todos (text, status, date) VALUES (?, ?, ?)");
       db.transaction(() => {
         db.prepare("DELETE FROM todos").run();
         for (const item of items) {
-          insert.run(String(item.text ?? "").trim(), String(item.status ?? "pending"));
+          insert.run(
+            String(item.text ?? "").trim(),
+            String(item.status ?? "pending"),
+            item.date ?? today(),
+          );
         }
       })();
-
-      this.load();
+      this.load(null);
       return this.render();
-    }
-
-    render() {
-      if (this.items.length === 0) return "No todos.";
-      const marker = { pending: "[ ]", removed: "[>]", completed: "[x]" };
-      const lines  = this.items.map((t) => `${marker[t.status] ?? "[ ]"} #${t.id}: ${t.text}`);
-      const done   = this.items.filter((t) => t.status === "completed").length;
-      lines.push(`\n(${done}/${this.items.length} completed)`);
-      return lines.join("\n");
     }
   }
 
   const todo = new TodoManager();
 
   // ── 交互式任务选择器 ────────────────────────────────────────────────────────
-  function pickTask(filter, label) {
-    const candidates = todo.items.filter(filter);
+  function pickTask(candidates, label) {
     if (candidates.length === 0) return Promise.resolve(null);
-    const marker = { pending: "[ ]", removed: "[>]", completed: "[x]" };
+    const marker = { pending: "[ ]", completed: "[✓]", removed: "[✗]" };
     console.log(chalk.bold(`\n${label}`));
-    candidates.forEach((t, i) => {
-      console.log(`  ${chalk.cyan(String(i + 1).padStart(2))}. ${marker[t.status] ?? "[ ]"} ${t.text}`);
-    });
+    candidates.forEach((t, i) =>
+      console.log(`  ${chalk.cyan(String(i + 1).padStart(2))}. ${marker[t.status] ?? "[ ]"} ${t.text}`)
+    );
     console.log(`  ${chalk.gray(" 0. 取消")}`);
     return new Promise((resolve) => {
       rl.question(chalk.cyan("选择编号: "), (ans) => {
@@ -78,68 +139,93 @@ export function register({ db, rl }) {
   }
 
   // ── 命令定义 ────────────────────────────────────────────────────────────────
-  const TASK_USAGE = "用法：/task <list | add <内容> | remove | finish>";
+  const USAGE = `
+  /task today          — 今日临时任务
+  /task list           — 全部任务
+  /task add <内容>     — 新增今日任务
+  /task finish         — 完成一项任务
+  /task remove         — 删除一项任务
+`;
 
   const commands = {
     "/task": {
-      desc: "任务管理命令,有list,add,remove,finish命令",
+      desc: "任务管理 · 今日学习清单",
       run: async (_, args) => {
         const parts = (args ?? "").trim().split(/\s+/);
         const sub   = parts[0];
         const rest  = parts.slice(1).join(" ");
 
-        if (sub === "list") {
-          todo.load();
-          console.log(chalk.bold("\n当前任务："));
+        // ── today ────────────────────────────────────────────────────────────
+        if (!sub || sub === "today") {
+          todo.loadToday();
+          const d = today();
+          console.log(chalk.bold(`\n  📋 今日任务清单  ${chalk.gray(d)}`));
           console.log(todo.render());
           console.log();
 
+        // ── list ─────────────────────────────────────────────────────────────
+        } else if (sub === "list") {
+          todo.loadAll();
+          console.log(chalk.bold("\n  全部任务："));
+          console.log(todo.render("全部任务"));
+          console.log();
+
+        // ── add ──────────────────────────────────────────────────────────────
         } else if (sub === "add") {
           const text = rest.trim();
-          if (!text) { console.log(chalk.red("ERROR: 请提供任务内容，例如：/task add 下午钓鱼\n")); return; }
-          db.prepare("INSERT INTO todos (text) VALUES (?)").run(text);
-          todo.load();
-          console.log(chalk.green(`已添加任务：${text}\n`));
+          if (!text) {
+            console.log(chalk.red("  请提供任务内容，例如：/task add 复习三角函数\n"));
+            return;
+          }
+          db.prepare("INSERT INTO todos (text, status, date) VALUES (?, 'pending', ?)").run(text, today());
+          todo.loadToday();
+          console.log(chalk.green(`  已添加：${text}\n`));
           console.log(todo.render());
           console.log();
 
+        // ── finish ───────────────────────────────────────────────────────────
+        } else if (sub === "finish" || sub === "done") {
+          todo.loadToday();
+          const pending = todo.items.filter((t) => t.status !== "completed");
+          if (pending.length === 0) {
+            // 尝试从全部任务中选
+            todo.loadAll();
+            const allPending = todo.items.filter((t) => t.status !== "completed");
+            if (allPending.length === 0) {
+              console.log(chalk.gray("  没有未完成的任务。\n")); return;
+            }
+            const target = await pickTask(allPending, "选择要完成的任务：");
+            if (!target) return;
+            db.prepare("UPDATE todos SET status = 'completed' WHERE id = ?").run(target.id);
+            console.log(chalk.green(`  ✓ 已完成：${target.text}\n`));
+          } else {
+            const target = await pickTask(pending, "选择要完成的任务：");
+            if (!target) return;
+            db.prepare("UPDATE todos SET status = 'completed' WHERE id = ?").run(target.id);
+            todo.loadToday();
+            console.log(chalk.green(`  ✓ 已完成：${target.text}\n`));
+            console.log(todo.render());
+          }
+          console.log();
+
+        // ── remove ───────────────────────────────────────────────────────────
         } else if (sub === "remove") {
-          todo.load();
-          if (todo.items.length === 0) { console.log(chalk.gray("任务列表为空。\n")); return; }
-          const target = await pickTask(() => true, "选择要删除的任务：");
+          todo.loadAll();
+          if (todo.items.length === 0) { console.log(chalk.gray("  任务列表为空。\n")); return; }
+          const target = await pickTask(todo.items, "选择要删除的任务：");
           if (!target) return;
           db.prepare("DELETE FROM todos WHERE id = ?").run(target.id);
-          todo.load();
-          console.log(chalk.red(`已删除任务：${target.text}\n`));
+          console.log(chalk.red(`  已删除：${target.text}\n`));
+          todo.loadToday();
           if (todo.items.length) console.log(todo.render());
           console.log();
 
-        } else if (sub === "finish") {
-          todo.load();
-          if (todo.items.filter((t) => t.status !== "completed").length === 0) {
-            console.log(chalk.gray("没有未完成的任务。\n")); return;
-          }
-          const target = await pickTask((t) => t.status !== "completed", "选择要完成的任务：");
-          if (!target) return;
-          db.prepare("UPDATE todos SET status = 'completed' WHERE id = ?").run(target.id);
-          todo.load();
-          console.log(chalk.green(`已完成任务：${target.text}\n`));
-          console.log(todo.render());
-          console.log();
-
         } else {
-          console.log(chalk.yellow(`\n${TASK_USAGE}\n`));
+          console.log(chalk.yellow(USAGE));
         }
       },
     },
   };
-
-  // ── onStart ─────────────────────────────────────────────────────────────────
-  async function onStart() {
-    todo.load();
-    if (todo.items.length > 0)
-      console.log(chalk.gray(`已加载 ${todo.items.length} 条任务`));
-  }
 
   // ── agentTools ──────────────────────────────────────────────────────────────
   const agentTools = {
@@ -158,6 +244,7 @@ export function register({ db, rl }) {
                   id:     { type: "string" },
                   text:   { type: "string" },
                   status: { type: "string", enum: ["pending", "removed", "completed"] },
+                  date:   { type: "string" },
                 },
                 required: ["id", "text", "status"],
               },
@@ -180,50 +267,52 @@ export function register({ db, rl }) {
     key:   "task",
     title: "任务统计",
     run(db) {
-      // 当前 todos 状态
-      let todos = [];
-      try { todos = db.prepare("SELECT status FROM todos").all(); } catch {}
+      const d = today();
 
-      console.log(chalk.bold("当前任务状态："));
-      if (todos.length === 0) {
-        console.log(chalk.gray("  暂无任务记录。"));
+      // 今日任务
+      let todayTasks = [];
+      try { todayTasks = db.prepare("SELECT text, status FROM todos WHERE date = ?").all(d); } catch {}
+
+      console.log(chalk.bold(`今日任务清单（${d}）：`));
+      if (todayTasks.length === 0) {
+        console.log(chalk.gray("  今日暂无任务，运行 /task plan 生成"));
       } else {
-        const total     = todos.length;
-        const completed = todos.filter((t) => t.status === "completed").length;
-        const removed   = todos.filter((t) => t.status === "removed").length;
-        const pending   = todos.filter((t) => t.status === "pending").length;
-        const rate      = (completed / total) * 100;
-        const rateStr   = rate.toFixed(1) + "%";
-        console.log(`  总数      ${chalk.cyan(total)} 条`);
-        console.log(`  已完成    ${chalk.green(completed)} 条`);
-        console.log(`  已移除    ${chalk.red(removed)} 条`);
-        console.log(`  未开始    ${chalk.gray(pending)} 条`);
-        console.log(`  完成占比  ${rate >= 80 ? chalk.green(rateStr) : rate >= 50 ? chalk.yellow(rateStr) : chalk.red(rateStr)}`);
+        const done  = todayTasks.filter((t) => t.status === "completed").length;
+        const total = todayTasks.length;
+        const pct   = Math.round((done / total) * 20);
+        const bar   = chalk.green("█".repeat(pct)) + chalk.gray("░".repeat(20 - pct));
+        console.log(`  ${bar}  ${done}/${total} 完成`);
+        todayTasks.forEach((t) => {
+          const mark = t.status === "completed" ? chalk.green("[✓]") : chalk.yellow("[ ]");
+          console.log(`  ${mark} ${t.status === "completed" ? chalk.gray(t.text) : t.text}`);
+        });
       }
 
-      // /task 每日使用次数
+      // 近7天完成率
       let rows = [];
       try {
         rows = db.prepare(`
-          SELECT date(created_at) AS day, COUNT(*) AS cnt
-          FROM actions WHERE category = 'task'
-          GROUP BY day ORDER BY day DESC LIMIT 14
+          SELECT date,
+                 COUNT(*) AS total,
+                 SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS done
+          FROM todos
+          WHERE date >= date('now', '-6 days')
+          GROUP BY date ORDER BY date DESC
         `).all();
       } catch {}
 
       if (rows.length > 0) {
-        const maxCnt = Math.max(...rows.map((r) => r.cnt));
-        console.log(chalk.bold("\n/task 每日使用次数（近 14 天）："));
-        console.log(chalk.gray("  日期          次数  分布"));
-        console.log(chalk.gray("  " + "─".repeat(42)));
+        console.log(chalk.bold("\n近7天完成率："));
         for (const r of rows) {
-          const bar = chalk.green("█".repeat(Math.round((r.cnt / maxCnt) * 16))) +
-                      chalk.gray("░".repeat(16 - Math.round((r.cnt / maxCnt) * 16)));
-          console.log(`  ${chalk.cyan(r.day)}  ${chalk.yellow(String(r.cnt).padStart(3))}  ${bar}`);
+          const pct  = r.total === 0 ? 0 : Math.round((r.done / r.total) * 16);
+          const bar  = chalk.green("█".repeat(pct)) + chalk.gray("░".repeat(16 - pct));
+          const rate = r.total === 0 ? "—" : Math.round((r.done / r.total) * 100) + "%";
+          const col  = r.done === r.total ? chalk.green : r.done >= r.total / 2 ? chalk.yellow : chalk.red;
+          console.log(`  ${chalk.cyan(r.date)}  ${bar}  ${col(r.done + "/" + r.total)}  ${chalk.gray(rate)}`);
         }
       }
     },
   };
 
-  return { commands, onStart, agentTools, dashboard };
+  return { commands, agentTools, dashboard };
 }

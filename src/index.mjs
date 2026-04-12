@@ -29,7 +29,7 @@ const rl     = createReadline();
 let _agentTools  = null;
 let _dashboards  = null;
 
-const { commands, agentTools, startups, dashboards } = await pluginManager.loadAll({
+const { commands, agentTools, startups, dashboards, categories } = await pluginManager.loadAll({
   config,
   loadSession,
   saveSession,
@@ -51,4 +51,11 @@ cmd.weave(createAdvice({ backendUrl: config.backendUrl, loadSession }));
 
 for (const fn of startups) await fn();
 
-await createRepl({ rl, cmd, config, loadSession }).run();
+// 从 versions 表读取当前版本，读取失败时降级为占位符
+let version = "v?.??.?";
+try {
+  const row = db.prepare("SELECT version FROM versions ORDER BY id DESC LIMIT 1").get();
+  if (row?.version) version = `v${row.version}`;
+} catch { /* 静默忽略，不影响启动 */ }
+
+await createRepl({ rl, cmd, config, loadSession, categories, version }).run();

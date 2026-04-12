@@ -1,0 +1,7 @@
+{
+  "name": "ide",
+  "version": "1.0.0",
+  "description": "终端代码编辑器 — 新建/编辑/运行/删除代码文件",
+  "entry": "ide.mjs",
+  "cmd": "/ide"
+}

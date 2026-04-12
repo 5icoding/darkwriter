@@ -1,0 +1,7 @@
+{
+  "name": "plan",
+  "version": "1.0.0",
+  "description": "每日固定学习计划 — 打卡与完成追踪",
+  "entry": "plan.mjs",
+  "cmd": "/plan"
+}

@@ -13,6 +13,7 @@
  */
 
 import chalk from "chalk";
+import { showMainBanner, showSubMenu } from "./banner.mjs";
 import readline from "readline";
 
 /**
@@ -32,26 +33,62 @@ export function createReadline() {
  * @param {object}   ctx.config        配置对象，含 model 字段
  * @param {Function} ctx.loadSession   读取本地 session
  * @param {string[]} [ctx.exitKeywords] 触发退出的关键字（默认 ["q","exit",""]）
- * @param {string}   [ctx.hint]        非命令输入时的提示文字
  */
 export function createRepl({
   rl,
   cmd,
   config,
   loadSession,
+  categories   = [],
+  version      = "v?.??.?",
   exitKeywords = ["q", "exit", ""],
-  hint = "提示：使用 /chat <消息> 与 AI 对话",
 }) {
   function prompt() {
     return new Promise((res) => rl.question(chalk.cyan("darkwriter >> "), res));
   }
 
   function showBanner() {
-    const sess = loadSession();
-    console.log(chalk.green(`Light Writer | model: ${config.model}`));
-    if (sess?.username) console.log(chalk.gray(`已登录：${sess.username}  |  /logout 退出登录`));
-    else                console.log(chalk.gray("未登录  |  /login 登录"));
-    console.log(chalk.gray(`输入 /help 查看命令，${hint}，q 或 /exit 退出\n`));
+    showMainBanner({ config, session: loadSession(), version, categories });
+  }
+
+  /** 子菜单循环。返回 true 表示用户要退出整个程序。 */
+  async function runSubMenu(category) {
+    showSubMenu({ category });
+
+    while (true) {
+      let query;
+      try { query = await prompt(); } catch { return true; }
+      const trimmed = query.trim();
+      const lower   = trimmed.toLowerCase();
+
+      // /q 退出，/99 返回主菜单（命令优先）
+      if (exitKeywords.includes(lower) || trimmed === "/q") return true;
+      if (trimmed === "99" || trimmed === "/99") return false;
+
+      // 工具编号（数字快捷键）
+      const n = parseInt(trimmed, 10);
+      if (!isNaN(n) && n >= 1 && n <= category.items.length) {
+        const item   = category.items[n - 1];
+        const result = await cmd.dispatch(item.command, null);
+        if (result === cmd.EXIT_SIGNAL) return true;
+        continue;
+      }
+
+      // /命令（工具命令 或 其他系统命令）
+      if (trimmed.startsWith("/")) {
+        const result = await cmd.dispatch(trimmed, null);
+        if (result === cmd.NOT_FOUND) {
+          console.log(chalk.red(`ERROR: 未知命令 "${lower.split(" ")[0]}"，输入 /help 查看可用命令。\n`));
+        } else if (result === cmd.EXIT_SIGNAL) {
+          return true;
+        }
+        continue;
+      }
+
+      if (trimmed !== "") {
+        console.log(chalk.gray(`提示：输入编号或命令选择工具，/99 返回主菜单，/q 退出。\n`));
+      }
+    }
   }
 
   async function run() {
@@ -62,17 +99,42 @@ export function createRepl({
       try { query = await prompt(); } catch { break; }
       const trimmed = query.trim();
 
-      if (exitKeywords.includes(trimmed.toLowerCase())) break;
+      if (exitKeywords.includes(trimmed.toLowerCase()) || trimmed === "/q") break;
 
-      if (trimmed.startsWith("/")) {
+      // 数字快捷键：1-8 进入分类
+      const numMatch = /^([1-8])$/.exec(trimmed);
+      if (numMatch) {
+        const category = categories[parseInt(numMatch[1], 10) - 1];
+        if (category) {
+          // direct 分类但插件未安装
+          if (category.direct && category.items.length === 0) {
+            console.log(chalk.yellow(`提示："${category.name}" 所需插件未安装。\n`));
+            continue;
+          }
+          // direct 分类（AI 对话）：直接执行第一个工具，不走子菜单
+          if (category.direct && category.items.length > 0) {
+            const result = await cmd.dispatch(category.items[0].command, null);
+            if (result === cmd.EXIT_SIGNAL) break;
+          } else {
+            const shouldExit = await runSubMenu(category);
+            if (shouldExit) break;
+          }
+          showBanner();
+          continue;
+        }
+      }
+
+      if (trimmed === "/99") {
+        console.log(chalk.gray("已在主菜单。\n"));
+      } else if (trimmed.startsWith("/")) {
         const result = await cmd.dispatch(trimmed, null);
         if (result === cmd.NOT_FOUND) {
           console.log(chalk.red(`ERROR: 未知命令 "${trimmed.split(" ")[0].toLowerCase()}"，输入 /help 查看可用命令。\n`));
         } else if (result === cmd.EXIT_SIGNAL) {
           break;
         }
-      } else {
-        console.log(chalk.gray(`${hint}\n`));
+      } else if (trimmed !== "") {
+        console.log(chalk.gray(`提示：输入 1-8 选择分类，或直接输入 /命令，/q 退出。\n`));
       }
     }
 

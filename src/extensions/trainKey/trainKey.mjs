@@ -143,8 +143,9 @@ export async function runKeyTrain(rl) {
     );
 
     round++;
-    const cont = await ask(chalk.gray("继续? [Enter 继续 / q 退出]: "));
-    if (cont.trim().toLowerCase() === "q") break;
+    const cont = await ask(chalk.gray("继续? [Enter 继续 / q 退出 / /99 返回主菜单]: "));
+    const contVal = cont.trim().toLowerCase();
+    if (contVal === "q" || contVal === "/99") break;
     console.log();
   }
 
