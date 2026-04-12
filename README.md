@@ -20,18 +20,17 @@ Slash 命令系统
 2026-04-05 PM 13:50:00
 建立 plugins 插件目录结构：
 最终目录结构
-   src/
-   ├── index.mjs
-   └── plugins/
-       ├── trainKey/
-       │   ├── trainKey.mjs
-       │   └── trainKey.json
-       ├── trainWord/
-       │   ├── trainWord.mjs
-       │   └── trainWord.json
-       └── trainSentence/
-           ├── trainSentence.mjs
-           └── trainSentence.json
+```text
+src/
+├── index.mjs              # 应用入口
+├── core/                  # 核心框架
+│   ├── cmd.mjs            # 命令解析
+│   └── pluginManager.mjs  # 插件管理器
+└── plugins/               # 插件集合
+    ├── trainKey/
+    ├── trainWord/
+    └── trainSentence/
+```
 建立 core 模块，重构 index.mjs
 最终目录结构
    src/
