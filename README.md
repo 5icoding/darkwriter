@@ -18,7 +18,7 @@ Slash 命令系统
 开始darkwriter的开发
 
 2026-04-05 PM 13:50:00
-建立 plugins 插件目录结构：
+建立 plugins 建立 core 模块，重构 index.mjs，最终目录结构：
 最终目录结构
 ```text
 src/
@@ -31,17 +31,6 @@ src/
     ├── trainWord/
     └── trainSentence/
 ```
-建立 core 模块，重构 index.mjs
-最终目录结构
-   src/
-   ├── index.mjs
-   ├── core/
-   │   ├── cmd.mjs
-   │   └── pluginManager.mjs
-   └── plugins/
-       ├── trainKey/
-       ├── trainWord/
-       └── trainSentence/
 
 2026-04-06 PM 13:30
 
