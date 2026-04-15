@@ -1,0 +1,15 @@
+{
+  "name": "sample",
+  "displayName": "示例插件",
+  "description": "最小扩展测试示例，演示基本命令注册与发布规范",
+  "version": "1.0.0",
+  "author": "light_writer",
+  "entry": "sample.mjs",
+  "cmd": "/sample",
+  "dataMode": "none",
+  "dataSource": "无",
+  "usage": "/sample [消息]",
+  "pointcuts": {
+    "/sample": { "category": "test", "action": "sample" }
+  }
+}

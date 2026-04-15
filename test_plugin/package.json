@@ -1,0 +1,17 @@
+{
+  "name": "test_plugin",
+  "version": "1.0.0",
+  "description": "Light Writer 最小扩展测试框架",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node index.mjs"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
