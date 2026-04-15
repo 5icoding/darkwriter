@@ -56,7 +56,10 @@ function platformName() {
 }
 
 function infoRow(key, value) {
-  return `${chalk.gray(key.padEnd(4))}  ${chalk.gray('›')}  ${value}`;
+  // 目标视觉宽度 6：CJK 2字符自然达到（2×2=4 视觉 + padEnd(4) 补2空格）
+  // ASCII key（如 Node）需额外补空格以对齐 ›
+  const padding = ' '.repeat(Math.max(0, 6 - visLen(key)));
+  return `${chalk.gray(key + padding)}  ${chalk.gray('›')}  ${value}`;
 }
 
 // ── 主横幅 ─────────────────────────────────────────────────────────────────
@@ -91,7 +94,7 @@ export function showMainBanner({ config, session, version, categories }) {
 
   _showCategoryMenu(categories);
 
-  console.log(chalk.gray('/help 帮助   /login 登录   /q 退出'));
+  console.log(chalk.gray('/help 帮助   /login 登录   /exit 或 /quit 退出'));
 }
 
 // ── 分类菜单（内部） ───────────────────────────────────────────────────────
@@ -108,10 +111,11 @@ function _showCategoryMenu(categories) {
   const title = '─────────────── 选择分类 ───────────────';
   console.log(mg(title));
 
-  // 2 列：左列 index 0-3（编号 1-4），右列 index 4-7（编号 5-8）
-  for (let i = 0; i < 4; i++) {
+  // 2 列：左列 index 0..half-1，右列 index half..end
+  const half = Math.ceil(categories.length / 2);
+  for (let i = 0; i < half; i++) {
     const left  = categories[i];
-    const right = categories[i + 4];
+    const right = categories[i + half];
     const ls    = left  ? padEndVis('  ' + _formatCatItem(left),  36) : ' '.repeat(36);
     const rs    = right ? '  ' + _formatCatItem(right) : '';
     console.log(ls + rs);

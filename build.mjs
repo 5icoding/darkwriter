@@ -220,14 +220,28 @@ if (!existsSync(extSrc)) {
   }
 }
 
-// ── 7. 复制 .env 到 dist ──────────────────────────────────────────────────────
+// ── 7. 复制 data/ 目录到 dist/data/ ─────────────────────────────────────────
+//
+// SEA 运行时从 dirname(process.execPath)/data/ 读取 session.json、theme.json 等文件。
+// data.db 首次运行时由 db.mjs 从内嵌 base64 提取（已在步骤 0 处理），
+// 此处一并复制整个 data/ 目录，确保初始文件与 exe 同级。
+const dataSrc  = join(__dirname, "src", "data");
+const dataDest = join(DIST, "data");
+if (existsSync(dataSrc)) {
+  console.log(`\n[6/7 data] ${dataSrc} → ${dataDest}`);
+  copyDir(dataSrc, dataDest);
+} else {
+  console.log(`\n[6/7 data] 未找到 src/data/，跳过`);
+}
+
+// ── 8. 复制 .env 到 dist ──────────────────────────────────────────────────────
 const envSrc  = join(__dirname, ".env");
 const envDest = join(DIST, ".env");
 if (existsSync(envSrc)) {
-  console.log(`\n[6/6 .env] ${envSrc} → ${envDest}`);
+  console.log(`\n[7/7 .env] ${envSrc} → ${envDest}`);
   copyFileSync(envSrc, envDest);
 } else {
-  console.log(`\n[6/6 .env] 未找到 .env，跳过（请手动将 .env 放到 dist/ 目录）`);
+  console.log(`\n[7/7 .env] 未找到 .env，跳过（请手动将 .env 放到 dist/ 目录）`);
 }
 
 console.log(`\n✓ 构建完成 → dist/light-writer.exe\n`);

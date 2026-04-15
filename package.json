@@ -1,7 +1,7 @@
 {
-  "name": "claude-code-102-frontend",
+  "name": "light writer",
   "version": "1.0.0",
-  "description": "s04 Coding Agent CLI (Anthropic SDK)",
+  "description": "自由鸟公司荣誉出品 联系电话：15239895771",
   "type": "module",
   "main": "src/index.mjs",
   "scripts": {
@@ -10,7 +10,6 @@
     "build:zip": "node build-zip.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.82.0",
     "better-sqlite3": "^12.8.0",
     "chalk": "^5.4.1",
     "dotenv": "^16.4.7"

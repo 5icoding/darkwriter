@@ -1,0 +1,7 @@
+{
+  "name": "sl",
+  "version": "1.0.0",
+  "description": "Steam Locomotive — 一列蒸汽火车横穿你的终端",
+  "entry": "sl.mjs",
+  "cmd": "/sl"
+}

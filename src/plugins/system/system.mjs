@@ -156,6 +156,11 @@ export function register({ loadSession, saveSession, clearSession, config, db })
       run: async () => cmd.EXIT_SIGNAL,
     },
 
+    "/quit": {
+      desc: "退出程序（同 /exit）",
+      run: async () => cmd.EXIT_SIGNAL,
+    },
+
     // ── version 组 ────────────────────────────────────────────────────────────
     "/version": {
       desc: "显示当前版本信息",

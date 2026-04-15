@@ -1,5 +1,5 @@
 /**
- * chat.mjs — AI 对话扩展插件
+ * chat.mjs — AI 对话扩展插件（无 SDK 依赖版）
  *
  * 提供命令：
  *   /chat [消息]   — 有参数时单次对话；无参数时进入连续对话子循环
@@ -8,18 +8,55 @@
  *
  * ctx 依赖：
  *   config        — 运行时配置 { model, apiKey, workdir }
- *   getAgentTools — () => { tools, handlers }，延迟求值
- *   createAgent   — agent 工厂函数，由 index.mjs 注入
  *   rl            — readline.Interface，连续对话子循环使用
  */
 
-import Anthropic from "@anthropic-ai/sdk";
-import chalk     from "chalk";
+import chalk from "chalk";
+
+const API_URL = "https://api.anthropic.com/v1/messages";
+
+// ── 单次发送 ───────────────────────────────────────────────────────────────────
+async function send(message, chatHistory, config) {
+  chatHistory.push({ role: "user", content: message });
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": config.apiKey,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({
+        model: config.model,
+        max_tokens: 8_000,
+        system: `You are a helpful assistant working at ${config.workdir}.`,
+        messages: chatHistory,
+      }),
+    });
+
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`API ${res.status}: ${text}`);
+    }
+
+    const data = await res.json();
+    const reply = data.content?.find((c) => c.type === "text")?.text || "(无回复)";
+    chatHistory.push({ role: "assistant", content: reply });
+    console.log(reply);
+  } catch (e) {
+    // 回滚失败消息
+    chatHistory.pop();
+    console.log(chalk.red(`\nERROR: ${e.message}\n`));
+    return;
+  }
+
+  console.log();
+}
 
 // ── 连续对话主入口 ─────────────────────────────────────────────────────────────
-export async function runChat(rl, makeAgent, config) {
+export async function runChat(rl, chatHistory, config) {
   const ask = (prompt) => new Promise((r) => rl.question(prompt, r));
-  const chatHistory = [];
 
   console.log(chalk.cyan(`\n进入对话模式（模型：${config.model}）`));
   console.log(chalk.gray("输入空行或 /back /99 返回主菜单\n"));
@@ -29,51 +66,14 @@ export async function runChat(rl, makeAgent, config) {
     try { line = await ask(chalk.magenta("chat >> ")); } catch { break; }
     const msg = line.trim();
     if (!msg || msg.toLowerCase() === "/back" || msg === "/99") break;
-    await send(msg, chatHistory, makeAgent);
+    await send(msg, chatHistory, config);
   }
 
   console.log(chalk.gray("已退出对话模式\n"));
 }
 
-// ── 单次发送 ───────────────────────────────────────────────────────────────────
-async function send(message, chatHistory, makeAgent) {
-  const agent = makeAgent();
-  chatHistory.push({ role: "user", content: message });
-  try {
-    await agent.loop(chatHistory);
-  } catch (e) {
-    // 回滚失败消息
-    while (chatHistory.length && chatHistory.at(-1).role !== "user") chatHistory.pop();
-    chatHistory.pop();
-    console.log(chalk.red(`\nERROR: ${e.message}\n`));
-    return;
-  }
-  const last = chatHistory.at(-1);
-  if (last?.role === "assistant" && Array.isArray(last.content)) {
-    for (const block of last.content) {
-      if (block.type === "text") console.log(block.text);
-    }
-  }
-  console.log();
-}
-
 // ── 插件注册接口 ───────────────────────────────────────────────────────────────
-export function register({ config, getAgentTools, createAgent, rl }) {
-  const client = new Anthropic({ apiKey: config.apiKey });
-
-  const SYSTEM = `You are a helpful assistant working at ${config.workdir}.
-Use the todo tool to plan multi-step tasks. Mark removed before starting, completed when done.
-Prefer tools over prose.`;
-
-  // 每次调用重新构建 agent，确保读取最新 config.model 与已注册工具
-  function makeAgent() {
-    const { tools = [], handlers = {} } = getAgentTools();
-    return createAgent({
-      client, model: config.model, system: SYSTEM, workdir: config.workdir,
-      extraTools: tools, extraHandlers: handlers,
-    });
-  }
-
+export function register({ config, rl }) {
   // 每个 /chat 会话独立维护对话历史
   const chatHistory = [];
 
@@ -92,10 +92,10 @@ Prefer tools over prose.`;
           console.log(chalk.gray(`\nAI 对话：${turns} 轮，共 ${chatHistory.length} 条消息。当前模型：${config.model}\n`));
 
         } else if (input) {
-          await send(input, chatHistory, makeAgent);
+          await send(input, chatHistory, config);
 
         } else {
-          await runChat(rl, makeAgent, config);
+          await runChat(rl, chatHistory, config);
         }
       },
     },

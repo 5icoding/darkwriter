@@ -11,7 +11,6 @@ import { initConfig }     from "./core/config.mjs";
 import { loadSession, saveSession, clearSession } from "./core/session.mjs";
 import { createAdvice }   from "./core/aop.mjs";
 import { createReadline, createRepl } from "./core/repl.mjs";
-import { createAgent }    from "./core/agent.mjs";
 import db                 from "./core/db.mjs";
 
 async function main() {
@@ -22,7 +21,7 @@ async function main() {
   let _agentTools = null;
   let _dashboards = null;
 
-  const { commands, agentTools, startups, dashboards } = await pluginManager.loadAll({
+  const { commands, agentTools, startups, dashboards, categories } = await pluginManager.loadAll({
     config,
     loadSession,
     saveSession,
@@ -31,7 +30,6 @@ async function main() {
     db,
     getAgentTools:  () => _agentTools ?? { tools: [], handlers: {} },
     getDashboards:  () => _dashboards ?? new Map(),
-    createAgent,
   });
   _agentTools = agentTools;
   _dashboards = dashboards;
@@ -44,7 +42,14 @@ async function main() {
 
   for (const fn of startups) await fn();
 
-  await createRepl({ rl, cmd, config, loadSession }).run();
+  // 从 versions 表读取当前版本，读取失败时降级为占位符
+  let version = "v?.??.?";
+  try {
+    const row = db.prepare("SELECT version FROM versions ORDER BY id DESC LIMIT 1").get();
+    if (row?.version) version = `v${row.version}`;
+  } catch { /* 静默忽略，不影响启动 */ }
+
+  await createRepl({ rl, cmd, config, loadSession, categories, version }).run();
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

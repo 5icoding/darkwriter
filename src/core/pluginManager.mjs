@@ -20,14 +20,15 @@ import * as cmd from "./cmd.mjs";
 // plugins 字段为插件 name 列表（对应 plugin.json 中的 name 字段）
 // direct: true 表示选中该分类时直接执行第一个工具命令，跳过子菜单
 const CATEGORIES = [
-  { num: 1, icon: '🗂️ ', name: '自我管理', plugins: ['task', 'plan'],                                        direct: false },
-  { num: 2, icon: '🌍 ', name: '英语学习', plugins: ['trainWord', 'trainSentence', 'trainParagraph'],         direct: false },
-  { num: 3, icon: '📖 ', name: '语文学习', plugins: [],                                                      direct: false },
-  { num: 4, icon: '🤖 ', name: 'AI 对话',  plugins: ['chat'],                                                direct: true  },
-  { num: 5, icon: '📐 ', name: '数学学习', plugins: [],                                                      direct: false },
-  { num: 6, icon: '✍️  ', name: '写作训练', plugins: ['notepad'],                                             direct: false },
-  { num: 7, icon: '💻 ', name: '编程学习', plugins: ['vim', 'ide'],                                          direct: false },
-  { num: 8, icon: '⌨️  ', name: '基础训练', plugins: ['trainKey'],                                            direct: false },
+  { num: 1, icon: '[管]', name: '自我管理', plugins: ['task', 'plan'],                                        direct: false },
+  { num: 2, icon: '[英]', name: '英语学习', plugins: ['trainWord', 'trainSentence', 'trainParagraph'],         direct: false },
+  { num: 3, icon: '[文]', name: '语文学习', plugins: [],                                                      direct: false },
+  { num: 4, icon: '[AI]', name: 'AI 对话',  plugins: ['chat'],                                                direct: true  },
+  { num: 5, icon: '[数]', name: '数学学习', plugins: [],                                                      direct: false },
+  { num: 6, icon: '[写]', name: '写作训练', plugins: ['notepad'],                                             direct: false },
+  { num: 7, icon: '[码]', name: '编程学习', plugins: ['vim', 'ide'],                                          direct: false },
+  { num: 8, icon: '[键]', name: '基础训练', plugins: ['trainKey'],                                            direct: false },
+  { num: 9, icon: '[乐]', name: '娱乐游戏', plugins: ['sl', 'paino'],                                         direct: false },
 ];
 
 // ── 静态内置插件注册表 ──────────────────────────────────────────────────────
@@ -35,6 +36,7 @@ const CATEGORIES = [
 import * as configPlugin   from "../plugins/config/config.mjs";
 import * as dashboardPlugin from "../plugins/dashboard/dashboard.mjs";
 import * as dataPlugin      from "../plugins/data/data.mjs";
+import * as pluginPlugin    from "../plugins/plugin/plugin.mjs";
 import * as sitePlugin      from "../plugins/site/site.mjs";
 import * as systemPlugin    from "../plugins/system/system.mjs";
 import * as themePlugin     from "../plugins/theme/theme.mjs";
@@ -62,7 +64,7 @@ const BUILTIN_PLUGINS = [
       groups: {
         system:  ["/help", "/clear"],
         auth:    ["/login", "/logout", "/whoami"],
-        process: ["/exit"],
+        process: ["/exit", "/quit"],
         version: ["/version", "/update"],
       },
       pointcuts: {
@@ -95,6 +97,14 @@ const BUILTIN_PLUGINS = [
       groups: { data: ["/data"] },
     },
     module: dataPlugin,
+  },
+  {
+    name: "plugin",
+    meta: {
+      displayName: "插件管理",
+      groups: { plugin: ["/plugin"] },
+    },
+    module: pluginPlugin,
   },
 ];
 

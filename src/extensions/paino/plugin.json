@@ -1,0 +1,7 @@
+{
+  "name": "paino",
+  "version": "1.0.0",
+  "description": "键盘模拟演奏钢琴",
+  "entry": "paino.mjs",
+  "cmd": "/paino"
+}

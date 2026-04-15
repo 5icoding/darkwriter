@@ -41,7 +41,7 @@ export function createRepl({
   loadSession,
   categories   = [],
   version      = "v?.??.?",
-  exitKeywords = ["q", "exit", ""],
+  exitKeywords = ["q", "exit"],
 }) {
   function prompt() {
     return new Promise((res) => rl.question(chalk.cyan("darkwriter >> "), res));
@@ -61,8 +61,8 @@ export function createRepl({
       const trimmed = query.trim();
       const lower   = trimmed.toLowerCase();
 
-      // /q 退出，/99 返回主菜单（命令优先）
-      if (exitKeywords.includes(lower) || trimmed === "/q") return true;
+      // /exit /quit /q 退出，/99 返回主菜单
+      if (trimmed === "/exit" || trimmed === "/quit" || trimmed === "/q") return true;
       if (trimmed === "99" || trimmed === "/99") return false;
 
       // 工具编号（数字快捷键）
@@ -99,10 +99,10 @@ export function createRepl({
       try { query = await prompt(); } catch { break; }
       const trimmed = query.trim();
 
-      if (exitKeywords.includes(trimmed.toLowerCase()) || trimmed === "/q") break;
+      if (trimmed === "/exit" || trimmed === "/quit" || trimmed === "/q") break;
 
-      // 数字快捷键：1-8 进入分类
-      const numMatch = /^([1-8])$/.exec(trimmed);
+      // 数字快捷键：1-9 进入分类
+      const numMatch = /^([1-9])$/.exec(trimmed);
       if (numMatch) {
         const category = categories[parseInt(numMatch[1], 10) - 1];
         if (category) {
@@ -134,7 +134,7 @@ export function createRepl({
           break;
         }
       } else if (trimmed !== "") {
-        console.log(chalk.gray(`提示：输入 1-8 选择分类，或直接输入 /命令，/q 退出。\n`));
+        console.log(chalk.gray(`提示：输入 1-9 选择分类，或直接输入 /命令，/q 退出。\n`));
       }
     }
 

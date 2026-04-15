@@ -13,13 +13,17 @@
  *   REPL 循环   → core/repl.mjs
  */
 
+// 清除 npm 启动信息，让界面更干净
+if (process.stdout.isTTY) {
+  process.stdout.write("\x1b[2J\x1b[H");
+}
+
 import * as cmd           from "./core/cmd.mjs";
 import * as pluginManager from "./core/pluginManager.mjs";
 import { initConfig }     from "./core/config.mjs";
 import { loadSession, saveSession, clearSession } from "./core/session.mjs";
 import { createAdvice }   from "./core/aop.mjs";
 import { createReadline, createRepl } from "./core/repl.mjs";
-import { createAgent }    from "./core/agent.mjs";
 import db                 from "./core/db.mjs";
 
 const config = initConfig();
@@ -38,7 +42,6 @@ const { commands, agentTools, startups, dashboards, categories } = await pluginM
   db,
   getAgentTools:  () => _agentTools  ?? { tools: [], handlers: {} },
   getDashboards:  () => _dashboards  ?? new Map(),
-  createAgent,
 });
 _agentTools  = agentTools;
 _dashboards  = dashboards;
